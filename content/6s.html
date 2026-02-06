@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>Why Docker? Benefits</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        display: flex;
+        flex-direction: column;
+        background: #0d1117;
+        color: #ffffff;
+    }
+    .slide-header {
+        padding: 50px 80px 30px 80px;
+    }
+    .slide-title {
+        font-size: 42px;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 12px;
+    }
+    .title-accent {
+        width: 80px;
+        height: 5px;
+        background: #2496ED;
+    }
+    .content-wrapper {
+        flex: 1;
+        padding: 0 80px 50px 80px;
+        display: flex;
+        gap: 50px;
+    }
+    .column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+    .benefit-block {
+        background: #161b22;
+        border-radius: 12px;
+        padding: 24px;
+        border-left: 4px solid #2496ED;
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+    }
+    .benefit-icon {
+        font-size: 32px;
+        color: #2496ED;
+        width: 40px;
+        flex-shrink: 0;
+        margin-top: 4px;
+    }
+    .benefit-content {
+        flex: 1;
+    }
+    .benefit-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 10px;
+    }
+    .benefit-description {
+        font-size: 15px;
+        color: #c9d1d9;
+        line-height: 1.6;
+    }
+    .highlight-text {
+        color: #2496ED;
+        font-weight: 600;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="slide-header">
+<h1 class="slide-title">
+<p>Why Docker? Benefits</p>
+</h1>
+<div class="title-accent"></div>
+</div>
+<div class="content-wrapper">
+<div class="column">
+<div class="benefit-block">
+<div class="benefit-icon">
+<i class="fas fa-sync-alt"></i>
+</div>
+<div class="benefit-content">
+<div class="benefit-title">
+<p>Consistency</p>
+</div>
+<div class="benefit-description">
+<p>Same runtime environment across <span class="highlight-text">dev, test, and production</span>. Eliminate "works on my machine" issues by packaging everything your app needs in a container.</p>
+</div>
+</div>
+</div>
+<div class="benefit-block">
+<div class="benefit-icon">
+<i class="fas fa-shield-alt"></i>
+</div>
+<div class="benefit-content">
+<div class="benefit-title">
+<p>Isolation</p>
+</div>
+<div class="benefit-description">
+<p>Clean, repeatable environments with <span class="highlight-text">process-level isolation</span>. Run multiple versions of dependencies without conflicts. Each container has its own filesystem and resources.</p>
+</div>
+</div>
+</div>
+<div class="benefit-block">
+<div class="benefit-icon">
+<i class="fas fa-bolt"></i>
+</div>
+<div class="benefit-content">
+<div class="benefit-title">
+<p>Speed</p>
+</div>
+<div class="benefit-description">
+<p><span class="highlight-text">Fast builds and quick startup</span> times (seconds, not minutes). Efficient layered caching means you only rebuild what changes. Deploy and scale rapidly.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="column">
+<div class="benefit-block">
+<div class="benefit-icon">
+<i class="fas fa-plane"></i>
+</div>
+<div class="benefit-content">
+<div class="benefit-title">
+<p>Portability</p>
+</div>
+<div class="benefit-description">
+<p><span class="highlight-text">Run anywhere with Docker Engine</span> installed: local laptop, on-premises servers, or any cloud provider (AWS, Azure, GCP). True write-once, run-anywhere.</p>
+</div>
+</div>
+</div>
+<div class="benefit-block">
+<div class="benefit-icon">
+<i class="fas fa-chart-line"></i>
+</div>
+<div class="benefit-content">
+<div class="benefit-title">
+<p>Scalability</p>
+</div>
+<div class="benefit-description">
+<p>Foundation for <span class="highlight-text">orchestration platforms</span> like Docker Compose, Docker Swarm, and Kubernetes. Scale containers horizontally with ease. Efficient resource utilization.</p>
+</div>
+</div>
+</div>
+<div class="benefit-block" style="background: #0d1117; border: 2px solid #2496ED; border-left: 4px solid #2496ED;">
+<div class="benefit-icon">
+<i class="fas fa-rocket"></i>
+</div>
+<div class="benefit-content">
+<div class="benefit-title">
+<p>Bottom Line</p>
+</div>
+<div class="benefit-description">
+<p>Docker transforms how we build, ship, and run software—making development <span class="highlight-text">faster, more reliable, and more efficient</span> across the entire application lifecycle.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

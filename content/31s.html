@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>Section 4 - Persistent Storage in Docker</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        display: flex;
+        background: #0d1117;
+        color: #ffffff;
+        position: relative;
+    }
+    .section-number {
+        font-size: 180px;
+        font-weight: 900;
+        color: #1a1f26;
+        line-height: 1;
+        position: absolute;
+        top: 50%;
+        left: 80px;
+        transform: translateY(-50%);
+        z-index: 1;
+    }
+    .content-area {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 80px 80px 80px 200px;
+        z-index: 2;
+        position: relative;
+    }
+    .section-label {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2496ED;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+    }
+    .section-title {
+        font-size: 56px;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 12px;
+        line-height: 1.2;
+    }
+    .accent-line {
+        width: 120px;
+        height: 6px;
+        background: #2496ED;
+        margin-bottom: 40px;
+    }
+    .topics-preview {
+        margin-top: 20px;
+    }
+    .preview-label {
+        font-size: 16px;
+        color: #8b949e;
+        margin-bottom: 24px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .preview-icon {
+        font-size: 20px;
+        color: #2496ED;
+    }
+    .topic-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+    .topic-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+    .topic-bullet {
+        width: 12px;
+        height: 12px;
+        background: #2496ED;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+    .topic-text {
+        font-size: 22px;
+        font-weight: 600;
+        color: #ffffff;
+        line-height: 1.4;
+    }
+    .docker-icon {
+        position: absolute;
+        top: 60px;
+        right: 80px;
+        font-size: 80px;
+        color: #1a1f26;
+        z-index: 1;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="section-number">
+<p>04</p>
+</div>
+<div class="docker-icon">
+<i class="fas fa-database"></i>
+</div>
+<div class="content-area">
+<div class="section-label">
+<p>Section 4</p>
+</div>
+<h1 class="section-title">
+<p>Persistent Storage in Docker</p>
+</h1>
+<div class="accent-line"></div>
+<div class="topics-preview">
+<div class="preview-label">
+<span class="preview-icon"><i class="fas fa-list"></i></span>
+<p>What You'll Learn</p>
+</div>
+<div class="topic-list">
+<div class="topic-item">
+<div class="topic-bullet"></div>
+<div class="topic-text">
+<p>Understand ephemeral containers</p>
+</div>
+</div>
+<div class="topic-item">
+<div class="topic-bullet"></div>
+<div class="topic-text">
+<p>Use volumes and bind mounts</p>
+</div>
+</div>
+<div class="topic-item">
+<div class="topic-bullet"></div>
+<div class="topic-text">
+<p>Persist data for databases and stateful apps</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

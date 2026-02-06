@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>What is Docker?</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        display: flex;
+        flex-direction: column;
+        background: #0d1117;
+        color: #ffffff;
+    }
+    .slide-header {
+        padding: 50px 80px 30px 80px;
+    }
+    .slide-title {
+        font-size: 42px;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 12px;
+    }
+    .title-accent {
+        width: 80px;
+        height: 5px;
+        background: #2496ED;
+    }
+    .content-wrapper {
+        flex: 1;
+        padding: 0 80px 50px 80px;
+        display: flex;
+        gap: 50px;
+    }
+    .column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+    .content-block {
+        background: #161b22;
+        border-radius: 12px;
+        padding: 28px;
+        border-left: 4px solid #2496ED;
+    }
+    .block-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #2496ED;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .block-icon {
+        font-size: 24px;
+    }
+    .block-content {
+        font-size: 16px;
+        color: #c9d1d9;
+        line-height: 1.6;
+    }
+    .definition-text {
+        font-size: 18px;
+        font-weight: 600;
+        color: #ffffff;
+        margin-bottom: 12px;
+    }
+    .comparison-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 12px;
+    }
+    .comparison-item {
+        background: #0d1117;
+        border-radius: 8px;
+        padding: 16px;
+    }
+    .comparison-label {
+        font-size: 14px;
+        font-weight: 700;
+        color: #2496ED;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .comparison-text {
+        font-size: 14px;
+        color: #8b949e;
+        line-height: 1.5;
+    }
+    .bullet-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 12px;
+    }
+    .bullet-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .bullet-dot {
+        width: 8px;
+        height: 8px;
+        background: #2496ED;
+        border-radius: 50%;
+        margin-top: 6px;
+        flex-shrink: 0;
+    }
+    .bullet-text {
+        font-size: 15px;
+        color: #c9d1d9;
+        line-height: 1.5;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="slide-header">
+<h1 class="slide-title">
+<p>What is Docker?</p>
+</h1>
+<div class="title-accent"></div>
+</div>
+<div class="content-wrapper">
+<div class="column">
+<div class="content-block">
+<div class="block-title">
+<span class="block-icon"><i class="fab fa-docker"></i></span>
+<p>Definition</p>
+</div>
+<div class="block-content">
+<div class="definition-text">
+<p>Docker is a platform to build, ship, and run applications as containers</p>
+</div>
+<p>Containers package your application code along with all its dependencies, libraries, and configuration files into a single, portable unit that can run consistently across different computing environments.</p>
+</div>
+</div>
+<div class="content-block">
+<div class="block-title">
+<span class="block-icon"><i class="fas fa-rocket"></i></span>
+<p>Use Cases</p>
+</div>
+<div class="block-content">
+<div class="bullet-list">
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p><strong>Dev environment parity:</strong> Eliminate "works on my machine" issues</p>
+</div>
+</div>
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p><strong>CI/CD pipelines:</strong> Fast, consistent builds and deployments</p>
+</div>
+</div>
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p><strong>Microservices:</strong> Isolate and scale services independently</p>
+</div>
+</div>
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p><strong>Legacy app modernization:</strong> Containerize without rewriting</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="column">
+<div class="content-block" style="flex: 1;">
+<div class="block-title">
+<span class="block-icon"><i class="fas fa-balance-scale"></i></span>
+<p>Containers vs. Virtual Machines</p>
+</div>
+<div class="block-content">
+<div class="comparison-grid">
+<div class="comparison-item">
+<div class="comparison-label">
+<p>Containers</p>
+</div>
+<div class="comparison-text">
+<p>Share the host OS kernel</p>
+</div>
+</div>
+<div class="comparison-item">
+<div class="comparison-label">
+<p>Virtual Machines</p>
+</div>
+<div class="comparison-text">
+<p>Full OS virtualization</p>
+</div>
+</div>
+<div class="comparison-item">
+<div class="comparison-label">
+<p>Containers</p>
+</div>
+<div class="comparison-text">
+<p>Lightweight (MBs)</p>
+</div>
+</div>
+<div class="comparison-item">
+<div class="comparison-label">
+<p>Virtual Machines</p>
+</div>
+<div class="comparison-text">
+<p>Heavier (GBs)</p>
+</div>
+</div>
+<div class="comparison-item">
+<div class="comparison-label">
+<p>Containers</p>
+</div>
+<div class="comparison-text">
+<p>Fast startup (seconds)</p>
+</div>
+</div>
+<div class="comparison-item">
+<div class="comparison-label">
+<p>Virtual Machines</p>
+</div>
+<div class="comparison-text">
+<p>Slower to start (minutes)</p>
+</div>
+</div>
+<div class="comparison-item">
+<div class="comparison-label">
+<p>Containers</p>
+</div>
+<div class="comparison-text">
+<p>Process-level isolation</p>
+</div>
+</div>
+<div class="comparison-item">
+<div class="comparison-label">
+<p>Virtual Machines</p>
+</div>
+<div class="comparison-text">
+<p>Hardware-level isolation</p>
+</div>
+</div>
+<div class="comparison-item">
+<div class="comparison-label">
+<p>Containers</p>
+</div>
+<div class="comparison-text">
+<p>Portable across platforms</p>
+</div>
+</div>
+<div class="comparison-item">
+<div class="comparison-label">
+<p>Virtual Machines</p>
+</div>
+<div class="comparison-text">
+<p>Platform-dependent</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

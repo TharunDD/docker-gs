@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>.dockerignore Essentials</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Roboto+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        display: flex;
+        flex-direction: column;
+        background: #0d1117;
+        color: #ffffff;
+    }
+    .slide-header {
+        padding: 40px 80px 25px 80px;
+    }
+    .slide-title {
+        font-size: 42px;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 12px;
+    }
+    .title-accent {
+        width: 80px;
+        height: 5px;
+        background: #2496ED;
+    }
+    .content-wrapper {
+        flex: 1;
+        padding: 0 80px 45px 80px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        overflow-y: auto;
+    }
+    .code-container {
+        background: #161b22;
+        border-radius: 10px;
+        border: 2px solid #30363d;
+        overflow: hidden;
+    }
+    .code-header {
+        background: #1a1f26;
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 2px solid #30363d;
+    }
+    .code-filename {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .filename-icon {
+        font-size: 18px;
+        color: #2496ED;
+    }
+    .filename-text {
+        font-family: 'Roboto Mono', monospace;
+        font-size: 16px;
+        font-weight: 600;
+        color: #ffffff;
+    }
+    .code-language {
+        font-family: 'Roboto Mono', monospace;
+        font-size: 12px;
+        color: #8b949e;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .code-body {
+        padding: 20px 24px;
+        font-family: 'Roboto Mono', monospace;
+        font-size: 14px;
+        line-height: 1.6;
+        overflow-x: auto;
+    }
+    .code-line {
+        display: flex;
+        margin-bottom: 2px;
+    }
+    .line-number {
+        color: #484f58;
+        margin-right: 20px;
+        user-select: none;
+        min-width: 24px;
+        text-align: right;
+    }
+    .line-content {
+        color: #c9d1d9;
+        flex: 1;
+    }
+    .syntax-comment {
+        color: #8b949e;
+        font-style: italic;
+    }
+    .info-box {
+        background: #161b22;
+        border-radius: 10px;
+        border: 2px solid #30363d;
+        padding: 20px 24px;
+        display: flex;
+        align-items: start;
+        gap: 15px;
+    }
+    .info-icon {
+        font-size: 24px;
+        color: #2496ED;
+        margin-top: 2px;
+    }
+    .info-content {
+        flex: 1;
+    }
+    .info-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 8px;
+    }
+    .info-text {
+        font-size: 15px;
+        line-height: 1.6;
+        color: #c9d1d9;
+    }
+    .highlight {
+        color: #2496ED;
+        font-weight: 600;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="slide-header">
+<h1 class="slide-title">
+<p>.dockerignore Essentials</p>
+</h1>
+<div class="title-accent"></div>
+</div>
+<div class="content-wrapper">
+<div class="code-container">
+<div class="code-header">
+<div class="code-filename">
+<span class="filename-icon"><i class="fas fa-file"></i></span>
+<span class="filename-text"><p>.dockerignore</p></span>
+</div>
+<div class="code-language">
+<p>plaintext</p>
+</div>
+</div>
+<div class="code-body">
+<div class="code-line">
+<span class="line-number"><p>1</p></span>
+<span class="line-content"><span class="syntax-comment"><p># Dependencies</p></span></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>2</p></span>
+<span class="line-content"><p>node_modules</p></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>3</p></span>
+<span class="line-content"><p>npm-debug.log</p></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>4</p></span>
+<span class="line-content"><p>yarn-error.log</p></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>5</p></span>
+<span class="line-content"></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>6</p></span>
+<span class="line-content"><span class="syntax-comment"><p># Version control</p></span></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>7</p></span>
+<span class="line-content"><p>.git</p></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>8</p></span>
+<span class="line-content"><p>.gitignore</p></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>9</p></span>
+<span class="line-content"></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>10</p></span>
+<span class="line-content"><span class="syntax-comment"><p># Docker files</p></span></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>11</p></span>
+<span class="line-content"><p>Dockerfile</p></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>12</p></span>
+<span class="line-content"><p>docker-compose.yml</p></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>13</p></span>
+<span class="line-content"><p>.dockerignore</p></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>14</p></span>
+<span class="line-content"></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>15</p></span>
+<span class="line-content"><span class="syntax-comment"><p># Build outputs</p></span></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>16</p></span>
+<span class="line-content"><p>dist</p></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>17</p></span>
+<span class="line-content"><p>build</p></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>18</p></span>
+<span class="line-content"><p>coverage</p></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>19</p></span>
+<span class="line-content"></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>20</p></span>
+<span class="line-content"><span class="syntax-comment"><p># IDE and editor files</p></span></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>21</p></span>
+<span class="line-content"><p>.vscode</p></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>22</p></span>
+<span class="line-content"><p>.idea</p></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>23</p></span>
+<span class="line-content"><p>*.swp</p></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>24</p></span>
+<span class="line-content"></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>25</p></span>
+<span class="line-content"><span class="syntax-comment"><p># Documentation</p></span></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>26</p></span>
+<span class="line-content"><p>README.md</p></span>
+</div>
+<div class="code-line">
+<span class="line-number"><p>27</p></span>
+<span class="line-content"><p>*.md</p></span>
+</div>
+</div>
+</div>
+<div class="info-box">
+<div class="info-icon">
+<i class="fas fa-info-circle"></i>
+</div>
+<div class="info-content">
+<div class="info-title">
+<p>Why .dockerignore?</p>
+</div>
+<div class="info-text">
+<p>Excludes files from the build context, resulting in <span class="highlight">faster builds</span>, <span class="highlight">smaller images</span>, and <span class="highlight">improved security</span> by avoiding unnecessary or sensitive files.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

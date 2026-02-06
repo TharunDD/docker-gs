@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>Docker Guest Lecture - Beginner's Guide</title>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+}
+
+.slide-container {
+  width: 1280px;
+  height: 720px;
+  background: #0d1117;
+  color: #ffffff;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.docker-logo {
+  font-size: 80px;
+  color: #2496ED;
+  margin-bottom: 20px;
+}
+
+.main-title {
+  font-size: 56px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-size: 28px;
+  font-weight: 600;
+  color: #2496ED;
+  margin-bottom: 30px;
+}
+
+.accent-bar {
+  width: 100px;
+  height: 6px;
+  background: #2496ED;
+  margin: 0 auto 30px auto;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  max-width: 600px;
+  margin: 30px auto 40px auto;
+}
+
+.info-item {
+  display: flex;
+  gap: 12px;
+}
+
+.info-icon {
+  font-size: 22px;
+  color: #2496ED;
+}
+
+.info-content p {
+  font-size: 16px;
+  color: #8b949e;
+}
+
+.info-value {
+  font-size: 20px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* LEFT-ALIGNED TOPICS */
+.topics {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.topics-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #8b949e;
+  margin-bottom: 12px;
+}
+
+.topics-list p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.footer-badge {
+  position: absolute;
+  bottom: 30px;
+  right: 40px;
+  background: #2496ED;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+</style>
+</head>
+
+<body>
+<div class="slide-container">
+  <div style="text-align:center; padding:60px 80px; width:100%;">
+
+    <div class="docker-logo">
+      <i class="fab fa-docker"></i>
+    </div>
+
+    <div class="accent-bar"></div>
+
+    <h1 class="main-title">Docker Guest Lecture</h1>
+    <h2 class="subtitle">Beginner's Guide to Containerization</h2>
+
+    <!-- Presenter & Company (NOW ABOVE TOPICS) -->
+    <div class="info-grid">
+      <div class="info-item">
+        <i class="fas fa-user-tie info-icon"></i>
+        <div>
+          <p>Presenter</p>
+          <div class="info-value">Tharun D</div>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <i class="fas fa-building info-icon"></i>
+        <div>
+          <p>Company</p>
+          <div class="info-value">HashedIn by Deloitte</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Topics (LEFT ALIGNED) -->
+    <div class="topics">
+      <div class="topics-title">
+        <i class="fas fa-cube info-icon"></i>
+        <span>Topics Covered</span>
+      </div>
+      <div class="topics-list">
+        <p>• Introduction to Docker & Containerization</p>
+        <p>• Dockerizing a Node.js Application</p>
+        <p>• Docker Networking Basics</p>
+        <p>• Persistent Storage in Docker</p>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>Run the Container and Map Ports</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Roboto+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        display: flex;
+        flex-direction: column;
+        background: #0d1117;
+        color: #ffffff;
+    }
+    .slide-header {
+        padding: 35px 80px 20px 80px;
+        background: #161b22;
+        border-bottom: 3px solid #2496ED;
+    }
+    .lab-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #2496ED;
+        color: #ffffff;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+    }
+    .lab-icon {
+        font-size: 16px;
+    }
+    .slide-title {
+        font-size: 38px;
+        font-weight: 800;
+        color: #ffffff;
+    }
+    .content-wrapper {
+        flex: 1;
+        padding: 30px 80px 40px 80px;
+        display: flex;
+        gap: 30px;
+        overflow-y: auto;
+    }
+    .left-column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .right-column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .section-block {
+        background: #161b22;
+        border-radius: 10px;
+        padding: 20px 24px;
+        border-left: 4px solid #2496ED;
+    }
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+    .section-icon {
+        font-size: 20px;
+        color: #2496ED;
+    }
+    .section-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #ffffff;
+    }
+    .objective-text {
+        font-size: 16px;
+        color: #c9d1d9;
+        line-height: 1.6;
+        padding: 12px;
+        background: #1a1f26;
+        border-radius: 8px;
+        border: 1px solid #30363d;
+    }
+    .steps-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .step-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+    }
+    .step-number {
+        width: 32px;
+        height: 32px;
+        background: #2496ED;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: 700;
+        color: #ffffff;
+        flex-shrink: 0;
+    }
+    .step-content {
+        flex: 1;
+        padding-top: 4px;
+    }
+    .step-text {
+        font-size: 15px;
+        color: #c9d1d9;
+        line-height: 1.5;
+        font-weight: 600;
+    }
+    .command-block {
+        background: #0d1117;
+        border: 2px solid #30363d;
+        border-radius: 8px;
+        padding: 16px 20px;
+        font-family: 'Roboto Mono', monospace;
+        margin-top: 8px;
+    }
+    .command-line {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 4px;
+    }
+    .command-line:last-child {
+        margin-bottom: 0;
+    }
+    .command-prompt {
+        color: #2496ED;
+        font-weight: 600;
+        font-size: 15px;
+    }
+    .command-text {
+        color: #c9d1d9;
+        font-size: 14px;
+        font-weight: 500;
+    }
+    .expected-box {
+        background: #1a1f26;
+        border: 2px solid #238636;
+        border-radius: 8px;
+        padding: 16px 20px;
+    }
+    .expected-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+    .expected-icon {
+        font-size: 18px;
+        color: #238636;
+    }
+    .expected-label {
+        font-size: 15px;
+        font-weight: 700;
+        color: #238636;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .expected-text {
+        font-size: 14px;
+        color: #c9d1d9;
+        line-height: 1.6;
+    }
+    .stretch-box {
+        background: #1a1f26;
+        border: 2px solid #f78166;
+        border-radius: 8px;
+        padding: 16px 20px;
+    }
+    .stretch-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+    .stretch-icon {
+        font-size: 18px;
+        color: #f78166;
+    }
+    .stretch-label {
+        font-size: 15px;
+        font-weight: 700;
+        color: #f78166;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .stretch-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .stretch-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .stretch-bullet {
+        width: 6px;
+        height: 6px;
+        background: #f78166;
+        border-radius: 50%;
+        margin-top: 6px;
+        flex-shrink: 0;
+    }
+    .stretch-text {
+        font-size: 14px;
+        color: #c9d1d9;
+        line-height: 1.5;
+    }
+    .info-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        background: #1a1f26;
+        border: 1px solid #30363d;
+        border-radius: 6px;
+        padding: 10px 14px;
+        margin-top: 10px;
+    }
+    .info-icon {
+        font-size: 16px;
+        color: #58a6ff;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+    .info-text {
+        font-size: 13px;
+        color: #8b949e;
+        line-height: 1.5;
+    }
+    .highlight {
+        color: #2496ED;
+        font-weight: 700;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="slide-header">
+<div class="lab-badge">
+<span class="lab-icon"><i class="fas fa-flask"></i></span>
+<p>Hands-On Lab 1</p>
+</div>
+<h1 class="slide-title">
+<p>Run the Container and Map Ports</p>
+</h1>
+</div>
+<div class="content-wrapper">
+<div class="left-column">
+<div class="section-block">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-bullseye"></i></span>
+<div class="section-title">
+<p>Objective</p>
+</div>
+</div>
+<div class="objective-text">
+<p>Start your containerized Node.js application and expose it to the host machine using port mapping. Verify the application is running and accessible.</p>
+</div>
+</div>
+<div class="section-block">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-terminal"></i></span>
+<div class="section-title">
+<p>Run Command</p>
+</div>
+</div>
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker run -d --name node-web -p 3000:3000 node-web:1.0</p></span>
+</div>
+</div>
+<div class="info-note">
+<span class="info-icon"><i class="fas fa-info-circle"></i></span>
+<div class="info-text">
+<p><span class="highlight">-d</span> runs in detached mode, <span class="highlight">--name</span> gives a friendly name, <span class="highlight">-p 3000:3000</span> maps host port 3000 to container port 3000</p>
+</div>
+</div>
+</div>
+<div class="section-block">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-check-circle"></i></span>
+<div class="section-title">
+<p>Verify Running</p>
+</div>
+</div>
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker ps</p></span>
+</div>
+</div>
+<div class="info-note">
+<span class="info-icon"><i class="fas fa-lightbulb"></i></span>
+<div class="info-text">
+<p>Check that <span class="highlight">node-web</span> container appears in the list with STATUS as <span class="highlight">Up</span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="right-column">
+<div class="section-block">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-vial"></i></span>
+<div class="section-title">
+<p>Test the Application</p>
+</div>
+</div>
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>curl http://localhost:3000</p></span>
+</div>
+</div>
+<div class="info-note">
+<span class="info-icon"><i class="fas fa-info-circle"></i></span>
+<div class="info-text">
+<p>Or open your browser and navigate to <span class="highlight">http://localhost:3000</span></p>
+</div>
+</div>
+<div class="expected-box" style="margin-top: 14px;">
+<div class="expected-header">
+<span class="expected-icon"><i class="fas fa-check-circle"></i></span>
+<div class="expected-label">
+<p>Expected Output</p>
+</div>
+</div>
+<div class="expected-text">
+<p>You should see the response: <strong>"Hello Docker!"</strong></p>
+<p style="margin-top: 8px;">Container logs should show: <strong>"Listening on 3000"</strong></p>
+</div>
+</div>
+<div class="command-block" style="margin-top: 12px;">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker logs node-web</p></span>
+</div>
+</div>
+</div>
+<div class="section-block">
+<div class="stretch-box">
+<div class="stretch-header">
+<span class="stretch-icon"><i class="fas fa-rocket"></i></span>
+<div class="stretch-label">
+<p>Stretch Tasks</p>
+</div>
+</div>
+<div class="stretch-list">
+<div class="stretch-item">
+<div class="stretch-bullet"></div>
+<div class="stretch-text">
+<p>Try mapping to a different host port: <strong>-p 8080:3000</strong></p>
+</div>
+</div>
+<div class="stretch-item">
+<div class="stretch-bullet"></div>
+<div class="stretch-text">
+<p>Run with environment variable: <strong>-e PORT=8080</strong></p>
+</div>
+</div>
+<div class="stretch-item">
+<div class="stretch-bullet"></div>
+<div class="stretch-text">
+<p>Use <strong>docker logs -f node-web</strong> to follow logs in real-time</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

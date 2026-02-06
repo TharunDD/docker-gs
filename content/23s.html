@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>Bridge Network Explained</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Roboto+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        display: flex;
+        flex-direction: column;
+        background: #0d1117;
+        color: #ffffff;
+    }
+    .slide-header {
+        padding: 40px 80px 25px 80px;
+    }
+    .slide-title {
+        font-size: 42px;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 12px;
+    }
+    .title-accent {
+        width: 80px;
+        height: 5px;
+        background: #2496ED;
+    }
+    .content-wrapper {
+        flex: 1;
+        padding: 0 80px 45px 80px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        overflow-y: auto;
+    }
+    .command-section {
+        background: #161b22;
+        border-radius: 10px;
+        padding: 24px;
+        border-left: 4px solid #2496ED;
+    }
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+    .section-icon {
+        font-size: 22px;
+        color: #2496ED;
+    }
+    .section-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #ffffff;
+    }
+    .section-desc {
+        font-size: 15px;
+        color: #8b949e;
+        margin-bottom: 16px;
+        line-height: 1.5;
+    }
+    .command-block {
+        background: #0d1117;
+        border: 1px solid #30363d;
+        border-radius: 8px;
+        padding: 16px 20px;
+        font-family: 'Roboto Mono', monospace;
+        margin-bottom: 12px;
+    }
+    .command-line {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+    }
+    .command-line:last-child {
+        margin-bottom: 0;
+    }
+    .command-prompt {
+        color: #2496ED;
+        font-weight: 600;
+        font-size: 16px;
+    }
+    .command-text {
+        color: #c9d1d9;
+        font-size: 15px;
+        font-weight: 500;
+    }
+    .command-comment {
+        color: #8b949e;
+        font-size: 14px;
+        font-style: italic;
+        margin-left: 32px;
+    }
+    .two-column-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+    .note-box {
+        background: #1a1f26;
+        border: 1px solid #2496ED;
+        border-radius: 8px;
+        padding: 14px 18px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .note-icon {
+        font-size: 18px;
+        color: #2496ED;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+    .note-text {
+        font-size: 14px;
+        color: #c9d1d9;
+        line-height: 1.5;
+    }
+    .note-label {
+        font-weight: 700;
+        color: #ffffff;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="slide-header">
+<h1 class="slide-title">
+<p>Bridge Network Explained</p>
+</h1>
+<div class="title-accent"></div>
+</div>
+<div class="content-wrapper">
+<div class="command-section">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-network-wired"></i></span>
+<div class="section-title">
+<p>List Existing Networks</p>
+</div>
+</div>
+<div class="section-desc">
+<p>View all Docker networks on your system, including the default bridge:</p>
+</div>
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker network ls</p></span>
+</div>
+<div class="command-comment">
+<p># Lists all networks: bridge, host, none, and custom networks</p>
+</div>
+</div>
+<div class="note-box">
+<span class="note-icon"><i class="fas fa-info-circle"></i></span>
+<div class="note-text">
+<p><span class="note-label">Default bridge:</span> Containers use this by default but cannot resolve each other by name</p>
+</div>
+</div>
+</div>
+<div class="two-column-grid">
+<div class="command-section">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-plus-circle"></i></span>
+<div class="section-title">
+<p>Create User-Defined Network</p>
+</div>
+</div>
+<div class="section-desc">
+<p>User-defined bridge networks provide automatic DNS resolution:</p>
+</div>
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker network create app-net</p></span>
+</div>
+<div class="command-comment">
+<p># Creates a custom bridge network named "app-net"</p>
+</div>
+</div>
+<div class="note-box" style="margin-top: 12px;">
+<span class="note-icon"><i class="fas fa-check-circle"></i></span>
+<div class="note-text">
+<p><span class="note-label">Benefit:</span> Containers can reach each other using container names as hostnames</p>
+</div>
+</div>
+</div>
+<div class="command-section">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-server"></i></span>
+<div class="section-title">
+<p>Run Container on Network</p>
+</div>
+</div>
+<div class="section-desc">
+<p>Attach containers to the custom network:</p>
+</div>
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker run -d --name redis \</p></span>
+</div>
+<div class="command-line">
+<span class="command-text"><p>  --network app-net redis:7-alpine</p></span>
+</div>
+<div class="command-comment">
+<p># Redis is now reachable by name "redis" on app-net</p>
+</div>
+</div>
+</div>
+</div>
+<div class="command-section">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-vial"></i></span>
+<div class="section-title">
+<p>Test DNS Resolution</p>
+</div>
+</div>
+<div class="section-desc">
+<p>Launch a test container and verify DNS-based service discovery:</p>
+</div>
+<div class="two-column-grid">
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker run -it --rm \</p></span>
+</div>
+<div class="command-line">
+<span class="command-text"><p>  --network app-net busybox sh</p></span>
+</div>
+<div class="command-comment">
+<p># Opens an interactive shell in a busybox container</p>
+</div>
+</div>
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>#</p></span>
+<span class="command-text"><p>ping redis</p></span>
+</div>
+<div class="command-comment">
+<p># Within busybox: successfully resolves and pings redis</p>
+</div>
+</div>
+</div>
+<div class="note-box" style="margin-top: 12px;">
+<span class="note-icon"><i class="fas fa-lightbulb"></i></span>
+<div class="note-text">
+<p><span class="note-label">Expected result:</span> The ping command resolves "redis" to the container's IP address and receives replies</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

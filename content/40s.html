@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>Security Basics and Quick Troubleshooting</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Roboto+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        display: flex;
+        flex-direction: column;
+        background: #0d1117;
+        color: #ffffff;
+    }
+    .slide-header {
+        padding: 35px 80px 20px 80px;
+        background: #161b22;
+        border-bottom: 3px solid #2496ED;
+    }
+    .header-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #2496ED;
+        color: #ffffff;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+    }
+    .badge-icon {
+        font-size: 16px;
+    }
+    .slide-title {
+        font-size: 38px;
+        font-weight: 800;
+        color: #ffffff;
+    }
+    .content-wrapper {
+        flex: 1;
+        padding: 30px 80px 40px 80px;
+        display: flex;
+        gap: 30px;
+        overflow-y: auto;
+    }
+    .left-column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+    .right-column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+    .security-section {
+        background: #161b22;
+        border-radius: 12px;
+        padding: 24px 28px;
+        border-left: 4px solid #238636;
+        flex: 1;
+    }
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+    .section-icon {
+        font-size: 24px;
+        color: #238636;
+    }
+    .section-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #238636;
+    }
+    .security-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .security-item {
+        background: #1a1f26;
+        border: 2px solid #238636;
+        border-radius: 8px;
+        padding: 16px 20px;
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+    }
+    .security-number {
+        width: 28px;
+        height: 28px;
+        background: #238636;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 700;
+        color: #ffffff;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+    .security-content {
+        flex: 1;
+    }
+    .security-text {
+        font-size: 15px;
+        color: #ffffff;
+        line-height: 1.6;
+        font-weight: 700;
+    }
+    .security-detail {
+        font-size: 13px;
+        color: #8b949e;
+        margin-top: 6px;
+        line-height: 1.5;
+    }
+    .security-command {
+        font-family: 'Roboto Mono', monospace;
+        font-size: 12px;
+        color: #238636;
+        background: #0d1117;
+        padding: 6px 10px;
+        border-radius: 4px;
+        margin-top: 6px;
+        border: 1px solid #30363d;
+    }
+    .troubleshoot-section {
+        background: #161b22;
+        border-radius: 12px;
+        padding: 24px 28px;
+        border-left: 4px solid #f78166;
+        flex: 1;
+    }
+    .troubleshoot-icon {
+        font-size: 24px;
+        color: #f78166;
+    }
+    .troubleshoot-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #f78166;
+    }
+    .troubleshoot-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .troubleshoot-item {
+        background: #1a1f26;
+        border: 2px solid #f78166;
+        border-radius: 8px;
+        padding: 16px 20px;
+    }
+    .troubleshoot-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+    .troubleshoot-item-icon {
+        font-size: 18px;
+        color: #f78166;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+    .troubleshoot-item-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.4;
+    }
+    .troubleshoot-solution {
+        margin-left: 30px;
+        padding-left: 12px;
+        border-left: 2px solid #30363d;
+    }
+    .solution-text {
+        font-size: 13px;
+        color: #c9d1d9;
+        line-height: 1.5;
+    }
+    .solution-command {
+        font-family: 'Roboto Mono', monospace;
+        font-size: 12px;
+        color: #58a6ff;
+        background: #0d1117;
+        padding: 6px 10px;
+        border-radius: 4px;
+        margin-top: 6px;
+        border: 1px solid #30363d;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="slide-header">
+<div class="header-badge">
+<span class="badge-icon"><i class="fas fa-shield-alt"></i></span>
+<p>Best Practices</p>
+</div>
+<h1 class="slide-title">
+<p>Security Basics &amp; Quick Troubleshooting</p>
+</h1>
+</div>
+<div class="content-wrapper">
+<div class="left-column">
+<div class="security-section">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-lock"></i></span>
+<div class="section-title">
+<p>Security Best Practices</p>
+</div>
+</div>
+<div class="security-list">
+<div class="security-item">
+<div class="security-number">
+<p>1</p>
+</div>
+<div class="security-content">
+<div class="security-text">
+<p>Use Official Images &amp; Pin Versions</p>
+</div>
+<div class="security-detail">
+<p>Always use official images from Docker Hub or trusted registries. Pin specific versions to avoid unexpected changes and security vulnerabilities from untested updates.</p>
+</div>
+<div class="security-command">
+<p>FROM node:18-alpine  # Good: specific version</p>
+</div>
+</div>
+</div>
+<div class="security-item">
+<div class="security-number">
+<p>2</p>
+</div>
+<div class="security-content">
+<div class="security-text">
+<p>Principle of Least Privilege</p>
+</div>
+<div class="security-detail">
+<p>Don't run containers as root. Use USER instruction to switch to non-root user. Keep minimal packages in your image to reduce attack surface.</p>
+</div>
+<div class="security-command">
+<p>USER node  # Switch to non-root user</p>
+</div>
+</div>
+</div>
+<div class="security-item">
+<div class="security-number">
+<p>3</p>
+</div>
+<div class="security-content">
+<div class="security-text">
+<p>Secrets Management</p>
+</div>
+<div class="security-detail">
+<p>Never commit credentials to version control. Use environment variables, Docker secrets, or external secret managers. Avoid hardcoding passwords in Dockerfiles.</p>
+</div>
+<div class="security-command">
+<p>docker run -e DB_PASSWORD=$DB_PASSWORD myapp</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="right-column">
+<div class="troubleshoot-section">
+<div class="section-header">
+<span class="troubleshoot-icon"><i class="fas fa-tools"></i></span>
+<div class="troubleshoot-title">
+<p>Quick Troubleshooting</p>
+</div>
+</div>
+<div class="troubleshoot-list">
+<div class="troubleshoot-item">
+<div class="troubleshoot-header">
+<span class="troubleshoot-item-icon"><i class="fas fa-hammer"></i></span>
+<div class="troubleshoot-item-title">
+<p>Build Issues: Cache &amp; Context</p>
+</div>
+</div>
+<div class="troubleshoot-solution">
+<div class="solution-text">
+<p>Use --no-cache to bypass cache. Check .dockerignore to ensure required files aren't excluded. Verify build context size.</p>
+</div>
+<div class="solution-command">
+<p>docker build --no-cache -t myapp:1.0 .</p>
+</div>
+</div>
+</div>
+<div class="troubleshoot-item">
+<div class="troubleshoot-header">
+<span class="troubleshoot-item-icon"><i class="fas fa-network-wired"></i></span>
+<div class="troubleshoot-item-title">
+<p>Port Conflicts</p>
+</div>
+</div>
+<div class="troubleshoot-solution">
+<div class="solution-text">
+<p>Check if port is in use with docker ps. Stop conflicting containers or change host port mapping.</p>
+</div>
+<div class="solution-command">
+<p>docker ps | grep 3000  # Find conflicts</p>
+</div>
+</div>
+</div>
+<div class="troubleshoot-item">
+<div class="troubleshoot-header">
+<span class="troubleshoot-item-icon"><i class="fas fa-times-circle"></i></span>
+<div class="troubleshoot-item-title">
+<p>Container Exits Immediately</p>
+</div>
+</div>
+<div class="troubleshoot-solution">
+<div class="solution-text">
+<p>Check logs with docker logs. Verify CMD/ENTRYPOINT syntax. Ensure app doesn't exit after completing work.</p>
+</div>
+<div class="solution-command">
+<p>docker logs container_name</p>
+</div>
+</div>
+</div>
+<div class="troubleshoot-item">
+<div class="troubleshoot-header">
+<span class="troubleshoot-item-icon"><i class="fas fa-user-lock"></i></span>
+<div class="troubleshoot-item-title">
+<p>Permission Issues</p>
+</div>
+</div>
+<div class="troubleshoot-solution">
+<div class="solution-text">
+<p>Match UID/GID for bind mounts with -u flag. On SELinux systems, add :z or :Z to mount flags for proper labeling.</p>
+</div>
+<div class="solution-command">
+<p>docker run -u $(id -u):$(id -g) -v ./data:/data:z</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

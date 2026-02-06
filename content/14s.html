@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>Multi-stage Builds (Intro)</title>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+.slide-container {
+    width: 1280px;
+    height: 720px;
+    display: flex;
+    flex-direction: column;
+    background: #0d1117;
+    color: #ffffff;
+}
+
+.slide-header {
+    padding: 40px 80px 25px;
+}
+
+.slide-title {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.title-accent {
+    width: 80px;
+    height: 5px;
+    background: #2496ED;
+}
+
+.content-wrapper {
+    flex: 1;
+    padding: 0 80px 45px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Code block */
+.code-container {
+    background: #161b22;
+    border-radius: 10px;
+    border: 2px solid #30363d;
+    overflow: hidden;
+}
+
+.code-header {
+    background: #1a1f26;
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #30363d;
+}
+
+.code-filename {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filename-icon {
+    color: #2496ED;
+    font-size: 18px;
+}
+
+.filename-text {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.copy-btn {
+    background: #21262d;
+    border: 1px solid #30363d;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #c9d1d9;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.copy-btn:hover {
+    background: #30363d;
+}
+
+.code-body {
+    padding: 20px 24px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.code-line {
+    display: flex;
+}
+
+.line-number {
+    width: 28px;
+    text-align: right;
+    margin-right: 16px;
+    color: #484f58;
+    user-select: none;
+}
+
+.line-content { color: #c9d1d9; }
+
+/* Syntax */
+.syntax-keyword { color: #ff7b72; font-weight: 600; }
+.syntax-value   { color: #79c0ff; }
+.syntax-string  { color: #a5d6ff; }
+.syntax-comment { color: #8b949e; font-style: italic; }
+
+/* Benefit box */
+.benefit-box {
+    background: #161b22;
+    border-left: 4px solid #2496ED;
+    padding: 18px 24px;
+    border-radius: 6px;
+}
+
+.benefit-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2496ED;
+    margin-bottom: 6px;
+}
+
+.benefit-text {
+    font-size: 15px;
+    color: #c9d1d9;
+    line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+<div class="slide-container">
+
+    <div class="slide-header">
+        <div class="slide-title">Multi-stage Builds (Intro)</div>
+        <div class="title-accent"></div>
+    </div>
+
+    <div class="content-wrapper">
+
+        <div class="code-container">
+            <div class="code-header">
+                <div class="code-filename">
+                    <i class="fab fa-docker filename-icon"></i>
+                    <span class="filename-text">Dockerfile</span>
+                </div>
+
+                <button class="copy-btn" onclick="copyDockerfile()">
+                    <i class="fas fa-copy"></i>
+                    <span id="copyText">Copy</span>
+                </button>
+            </div>
+
+            <div class="code-body">
+                <div class="code-line"><span class="line-number">1</span><span class="line-content syntax-comment"># Build stage: install dependencies</span></div>
+                <div class="code-line"><span class="line-number">2</span><span class="line-content"><span class="syntax-keyword">FROM</span> <span class="syntax-value">node:18-alpine</span> <span class="syntax-keyword">AS</span> deps</span></div>
+                <div class="code-line"><span class="line-number">3</span><span class="line-content"><span class="syntax-keyword">WORKDIR</span> <span class="syntax-value">/app</span></span></div>
+                <div class="code-line"><span class="line-number">4</span><span class="line-content"><span class="syntax-keyword">COPY</span> <span class="syntax-value">package*.json ./</span></span></div>
+                <div class="code-line"><span class="line-number">5</span><span class="line-content"><span class="syntax-keyword">RUN</span> <span class="syntax-value">npm ci --only=production</span></span></div>
+
+                <div class="code-line"><span class="line-number">6</span><span class="line-content syntax-comment"># Final stage: copy only what's needed</span></div>
+                <div class="code-line"><span class="line-number">7</span><span class="line-content"><span class="syntax-keyword">FROM</span> <span class="syntax-value">node:18-alpine</span></span></div>
+                <div class="code-line"><span class="line-number">8</span><span class="line-content"><span class="syntax-keyword">WORKDIR</span> <span class="syntax-value">/app</span></span></div>
+                <div class="code-line"><span class="line-number">9</span><span class="line-content"><span class="syntax-keyword">COPY</span> <span class="syntax-value">--from=deps /app/node_modules ./node_modules</span></span></div>
+                <div class="code-line"><span class="line-number">10</span><span class="line-content"><span class="syntax-keyword">COPY</span> <span class="syntax-value">. .</span></span></div>
+                <div class="code-line"><span class="line-number">11</span><span class="line-content"><span class="syntax-keyword">EXPOSE</span> <span class="syntax-value">3000</span></span></div>
+                <div class="code-line"><span class="line-number">12</span><span class="line-content"><span class="syntax-keyword">CMD</span> <span class="syntax-string">["npm","start"]</span></span></div>
+            </div>
+        </div>
+
+        <div class="benefit-box">
+            <div class="benefit-title">
+                <i class="fas fa-lightbulb"></i> Benefits of Multi-stage Builds
+            </div>
+            <div class="benefit-text">
+                <strong>Smaller final image:</strong> build tools stay in earlier stages.<br/>
+                <strong>Better caching:</strong> dependencies install only when package files change.
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function copyDockerfile() {
+    const dockerfile = `FROM node:18-alpine AS deps
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+
+FROM node:18-alpine
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY . .
+EXPOSE 3000
+CMD ["npm","start"]`;
+
+    navigator.clipboard.writeText(dockerfile);
+    const txt = document.getElementById("copyText");
+    txt.innerText = "Copied!";
+    setTimeout(() => txt.innerText = "Copy", 1500);
+}
+</script>
+
+</body>
+</html>

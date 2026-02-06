@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>Docker Volume Commands</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Roboto+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        display: flex;
+        flex-direction: column;
+        background: #0d1117;
+        color: #ffffff;
+    }
+    .slide-header {
+        padding: 40px 80px 25px 80px;
+    }
+    .slide-title {
+        font-size: 42px;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 12px;
+    }
+    .title-accent {
+        width: 80px;
+        height: 5px;
+        background: #2496ED;
+    }
+    .content-wrapper {
+        flex: 1;
+        padding: 0 80px 45px 80px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        overflow-y: auto;
+    }
+    .command-section {
+        background: #161b22;
+        border-radius: 10px;
+        padding: 24px;
+        border-left: 4px solid #2496ED;
+    }
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+    .section-icon {
+        font-size: 22px;
+        color: #2496ED;
+    }
+    .section-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #ffffff;
+    }
+    .section-desc {
+        font-size: 15px;
+        color: #8b949e;
+        margin-bottom: 16px;
+        line-height: 1.5;
+    }
+    .command-block {
+        background: #0d1117;
+        border: 1px solid #30363d;
+        border-radius: 8px;
+        padding: 16px 20px;
+        font-family: 'Roboto Mono', monospace;
+        margin-bottom: 12px;
+    }
+    .command-line {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+    }
+    .command-line:last-child {
+        margin-bottom: 0;
+    }
+    .command-prompt {
+        color: #2496ED;
+        font-weight: 600;
+        font-size: 16px;
+    }
+    .command-text {
+        color: #c9d1d9;
+        font-size: 15px;
+        font-weight: 500;
+    }
+    .command-comment {
+        color: #8b949e;
+        font-size: 14px;
+        font-style: italic;
+        margin-left: 32px;
+    }
+    .two-column-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+    .note-box {
+        background: #1a1f26;
+        border: 1px solid #2496ED;
+        border-radius: 8px;
+        padding: 14px 18px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .note-icon {
+        font-size: 18px;
+        color: #2496ED;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+    .note-text {
+        font-size: 14px;
+        color: #c9d1d9;
+        line-height: 1.5;
+    }
+    .note-label {
+        font-weight: 700;
+        color: #ffffff;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="slide-header">
+<h1 class="slide-title">
+<p>Docker Volume Commands</p>
+</h1>
+<div class="title-accent"></div>
+</div>
+<div class="content-wrapper">
+<div class="two-column-grid">
+<div class="command-section">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-list"></i></span>
+<div class="section-title">
+<p>List Volumes</p>
+</div>
+</div>
+<div class="section-desc">
+<p>View all volumes on your system:</p>
+</div>
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker volume ls</p></span>
+</div>
+<div class="command-comment">
+<p># Lists all volumes with driver and name</p>
+</div>
+</div>
+</div>
+<div class="command-section">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-search"></i></span>
+<div class="section-title">
+<p>Inspect Volume</p>
+</div>
+</div>
+<div class="section-desc">
+<p>Get detailed information about a specific volume:</p>
+</div>
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker volume inspect pgdata</p></span>
+</div>
+<div class="command-comment">
+<p># Shows mountpoint, driver, labels, and options</p>
+</div>
+</div>
+</div>
+</div>
+<div class="two-column-grid">
+<div class="command-section">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-broom"></i></span>
+<div class="section-title">
+<p>Prune Unused Volumes</p>
+</div>
+</div>
+<div class="section-desc">
+<p>Remove all unused volumes to free up space:</p>
+</div>
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker volume prune</p></span>
+</div>
+<div class="command-comment">
+<p># Removes volumes not used by any container</p>
+</div>
+</div>
+<div class="note-box" style="margin-top: 12px;">
+<span class="note-icon"><i class="fas fa-exclamation-triangle"></i></span>
+<div class="note-text">
+<p><span class="note-label">Warning:</span> This permanently deletes data. Use with caution!</p>
+</div>
+</div>
+</div>
+<div class="command-section">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-trash-alt"></i></span>
+<div class="section-title">
+<p>Remove Volume</p>
+</div>
+</div>
+<div class="section-desc">
+<p>Delete a specific volume by name:</p>
+</div>
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker volume rm pgdata</p></span>
+</div>
+<div class="command-comment">
+<p># Volume must not be in use by any container</p>
+</div>
+</div>
+<div class="note-box" style="margin-top: 12px;">
+<span class="note-icon"><i class="fas fa-info-circle"></i></span>
+<div class="note-text">
+<p><span class="note-label">Tip:</span> Stop and remove containers using the volume first</p>
+</div>
+</div>
+</div>
+</div>
+<div class="command-section">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-link"></i></span>
+<div class="section-title">
+<p>Bind Mount Examples for Development</p>
+</div>
+</div>
+<div class="section-desc">
+<p>Mount host directories for live code editing:</p>
+</div>
+<div class="two-column-grid">
+<div>
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker run -it --rm \</p></span>
+</div>
+<div class="command-line">
+<span class="command-text"><p>  -v $(pwd):/app \</p></span>
+</div>
+<div class="command-line">
+<span class="command-text"><p>  node:18-alpine sh</p></span>
+</div>
+<div class="command-comment">
+<p># Linux/Mac: mount current directory</p>
+</div>
+</div>
+</div>
+<div>
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker run -it --rm \</p></span>
+</div>
+<div class="command-line">
+<span class="command-text"><p>  -v %cd%:/app \</p></span>
+</div>
+<div class="command-line">
+<span class="command-text"><p>  node:18-alpine sh</p></span>
+</div>
+<div class="command-comment">
+<p># Windows PowerShell: mount current directory</p>
+</div>
+</div>
+</div>
+</div>
+<div class="note-box" style="margin-top: 16px;">
+<span class="note-icon"><i class="fas fa-lightbulb"></i></span>
+<div class="note-text">
+<p><span class="note-label">Best Practice:</span> Use named volumes for databases; use bind mounts for development code that changes frequently</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>Networking Recap</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Roboto+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        display: flex;
+        flex-direction: column;
+        background: #0d1117;
+        color: #ffffff;
+    }
+    .slide-header {
+        padding: 35px 80px 20px 80px;
+        background: #161b22;
+        border-bottom: 3px solid #2496ED;
+    }
+    .recap-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #238636;
+        color: #ffffff;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+    }
+    .badge-icon {
+        font-size: 16px;
+    }
+    .slide-title {
+        font-size: 38px;
+        font-weight: 800;
+        color: #ffffff;
+    }
+    .content-wrapper {
+        flex: 1;
+        padding: 30px 80px 40px 80px;
+        display: flex;
+        gap: 30px;
+        overflow-y: auto;
+    }
+    .left-column {
+        flex: 1.3;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .right-column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .summary-box {
+        background: #161b22;
+        border-radius: 12px;
+        padding: 24px 28px;
+        border-left: 4px solid #238636;
+    }
+    .summary-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+    .summary-icon {
+        font-size: 24px;
+        color: #238636;
+    }
+    .summary-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #238636;
+    }
+    .key-points {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .point-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        background: #1a1f26;
+        border: 2px solid #238636;
+        border-radius: 8px;
+        padding: 14px 18px;
+    }
+    .point-icon {
+        font-size: 20px;
+        color: #238636;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+    .point-text {
+        font-size: 15px;
+        color: #c9d1d9;
+        line-height: 1.6;
+        font-weight: 600;
+    }
+    .tools-section {
+        background: #161b22;
+        border-radius: 12px;
+        padding: 24px 28px;
+        border-left: 4px solid #2496ED;
+    }
+    .tools-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+    .tools-icon {
+        font-size: 24px;
+        color: #2496ED;
+    }
+    .tools-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #2496ED;
+    }
+    .tools-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+    .tool-card {
+        background: #1a1f26;
+        border: 2px solid #2496ED;
+        border-radius: 8px;
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .tool-name {
+        font-family: 'Roboto Mono', monospace;
+        font-size: 15px;
+        font-weight: 700;
+        color: #2496ED;
+    }
+    .tool-desc {
+        font-size: 13px;
+        color: #8b949e;
+        line-height: 1.4;
+    }
+    .workflow-section {
+        background: #161b22;
+        border-radius: 12px;
+        padding: 24px 28px;
+        border-left: 4px solid #f78166;
+        flex: 1;
+    }
+    .workflow-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+    .workflow-icon {
+        font-size: 24px;
+        color: #f78166;
+    }
+    .workflow-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #f78166;
+    }
+    .workflow-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+    .workflow-step {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+    .step-number {
+        width: 36px;
+        height: 36px;
+        background: #f78166;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 800;
+        color: #ffffff;
+        flex-shrink: 0;
+    }
+    .step-content {
+        flex: 1;
+        background: #1a1f26;
+        border: 2px solid #30363d;
+        border-radius: 8px;
+        padding: 12px 16px;
+    }
+    .step-label {
+        font-size: 15px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 4px;
+    }
+    .step-detail {
+        font-size: 13px;
+        color: #8b949e;
+        line-height: 1.4;
+    }
+    .arrow-down {
+        width: 36px;
+        text-align: center;
+        color: #f78166;
+        font-size: 20px;
+        margin-left: 18px;
+    }
+    .next-steps-box {
+        background: #1a1f26;
+        border: 2px solid #58a6ff;
+        border-radius: 10px;
+        padding: 18px 22px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+    .next-icon {
+        font-size: 28px;
+        color: #58a6ff;
+        flex-shrink: 0;
+    }
+    .next-text {
+        font-size: 15px;
+        color: #c9d1d9;
+        line-height: 1.6;
+    }
+    .next-label {
+        font-weight: 700;
+        color: #58a6ff;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="slide-header">
+<div class="recap-badge">
+<span class="badge-icon"><i class="fas fa-check-double"></i></span>
+<p>Section 3 Recap</p>
+</div>
+<h1 class="slide-title">
+<p>Docker Networking - Summary</p>
+</h1>
+</div>
+<div class="content-wrapper">
+<div class="left-column">
+<div class="summary-box">
+<div class="summary-header">
+<span class="summary-icon"><i class="fas fa-graduation-cap"></i></span>
+<div class="summary-title">
+<p>What You Learned</p>
+</div>
+</div>
+<div class="key-points">
+<div class="point-item">
+<span class="point-icon"><i class="fas fa-network-wired"></i></span>
+<div class="point-text">
+<p>You learned about <strong>bridge networks</strong> and DNS-based service discovery for container communication</p>
+</div>
+</div>
+<div class="point-item">
+<span class="point-icon"><i class="fas fa-door-open"></i></span>
+<div class="point-text">
+<p>You mapped container ports to the host using <strong>-p flag</strong> for external access</p>
+</div>
+</div>
+<div class="point-item">
+<span class="point-icon"><i class="fas fa-layer-group"></i></span>
+<div class="point-text">
+<p>You orchestrated <strong>multi-container apps</strong> using Docker Compose with declarative YAML configuration</p>
+</div>
+</div>
+<div class="point-item">
+<span class="point-icon"><i class="fas fa-link"></i></span>
+<div class="point-text">
+<p>You connected containers on user-defined networks for <strong>automatic service discovery</strong> by name</p>
+</div>
+</div>
+</div>
+</div>
+<div class="tools-section">
+<div class="tools-header">
+<span class="tools-icon"><i class="fas fa-terminal"></i></span>
+<div class="tools-title">
+<p>Key Tools Mastered</p>
+</div>
+</div>
+<div class="tools-grid">
+<div class="tool-card">
+<div class="tool-name">
+<p>docker network create</p>
+</div>
+<div class="tool-desc">
+<p>Create user-defined networks</p>
+</div>
+</div>
+<div class="tool-card">
+<div class="tool-name">
+<p>docker network ls</p>
+</div>
+<div class="tool-desc">
+<p>List available networks</p>
+</div>
+</div>
+<div class="tool-card">
+<div class="tool-name">
+<p>docker network inspect</p>
+</div>
+<div class="tool-desc">
+<p>View network configuration</p>
+</div>
+</div>
+<div class="tool-card">
+<div class="tool-name">
+<p>docker compose up</p>
+</div>
+<div class="tool-desc">
+<p>Start multi-container apps</p>
+</div>
+</div>
+<div class="tool-card">
+<div class="tool-name">
+<p>docker compose down</p>
+</div>
+<div class="tool-desc">
+<p>Stop and remove resources</p>
+</div>
+</div>
+<div class="tool-card">
+<div class="tool-name">
+<p>docker compose logs</p>
+</div>
+<div class="tool-desc">
+<p>View service logs</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="right-column">
+<div class="workflow-section">
+<div class="workflow-header">
+<span class="workflow-icon"><i class="fas fa-project-diagram"></i></span>
+<div class="workflow-title">
+<p>Multi-Container Setup</p>
+</div>
+</div>
+<div class="workflow-steps">
+<div class="workflow-step">
+<div class="step-number">
+<p>1</p>
+</div>
+<div class="step-content">
+<div class="step-label">
+<p>Create Network</p>
+</div>
+<div class="step-detail">
+<p>Define user-defined bridge network for service discovery</p>
+</div>
+</div>
+</div>
+<div class="arrow-down">
+<i class="fas fa-arrow-down"></i>
+</div>
+<div class="workflow-step">
+<div class="step-number">
+<p>2</p>
+</div>
+<div class="step-content">
+<div class="step-label">
+<p>Connect Containers</p>
+</div>
+<div class="step-detail">
+<p>Attach services to network, enable DNS resolution</p>
+</div>
+</div>
+</div>
+<div class="arrow-down">
+<i class="fas fa-arrow-down"></i>
+</div>
+<div class="workflow-step">
+<div class="step-number">
+<p>3</p>
+</div>
+<div class="step-content">
+<div class="step-label">
+<p>Map Ports</p>
+</div>
+<div class="step-detail">
+<p>Publish ports to host for external access</p>
+</div>
+</div>
+</div>
+<div class="arrow-down">
+<i class="fas fa-arrow-down"></i>
+</div>
+<div class="workflow-step">
+<div class="step-number">
+<p>4</p>
+</div>
+<div class="step-content">
+<div class="step-label">
+<p>Use Compose</p>
+</div>
+<div class="step-detail">
+<p>Simplify with docker-compose.yml for lifecycle management</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="next-steps-box">
+<span class="next-icon"><i class="fas fa-arrow-circle-right"></i></span>
+<div>
+<div class="next-label">
+<p>Up Next</p>
+</div>
+<div class="next-text">
+<p>You've mastered container networking! Next, we'll tackle <strong>Persistent Storage</strong> to preserve data across container lifecycles with volumes and bind mounts.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

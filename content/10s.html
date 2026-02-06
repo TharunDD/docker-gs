@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>Sample Node.js Express App (Minimal)</title>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+}
+
+.slide-container {
+  width: 1280px;
+  height: 720px;
+  display: flex;
+  flex-direction: column;
+  background: #0d1117;
+  color: #ffffff;
+}
+
+.slide-header {
+  padding: 40px 80px 25px;
+}
+
+.slide-title {
+  font-size: 42px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.title-accent {
+  width: 80px;
+  height: 5px;
+  background: #2496ED;
+}
+
+.content-wrapper {
+  flex: 1;
+  padding: 0 80px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ===== CODE CARD ===== */
+.code-container {
+  background: #161b22;
+  border-radius: 12px;
+  border: 2px solid #30363d;
+  overflow: hidden;
+}
+
+.code-header {
+  background: #1a1f26;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 2px solid #30363d;
+}
+
+.code-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filename-icon { color: #2496ED; }
+
+.filename-text {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.code-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.code-language {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 12px;
+  color: #8b949e;
+  letter-spacing: 1px;
+}
+
+.copy-btn {
+  background: transparent;
+  border: 1px solid #30363d;
+  color: #c9d1d9;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.copy-btn:hover {
+  background: #2496ED;
+  color: #ffffff;
+}
+
+/* ===== SCROLL ===== */
+.code-body {
+  padding: 20px 24px;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 15px;
+  line-height: 1.7;
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.code-body::-webkit-scrollbar {
+  width: 6px;
+}
+.code-body::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 4px;
+}
+
+/* ===== CODE ===== */
+.code-line { display: flex; }
+.line-number {
+  color: #484f58;
+  margin-right: 18px;
+  min-width: 28px;
+  text-align: right;
+  user-select: none;
+}
+.line-content { color: #c9d1d9; }
+
+.syntax-keyword { color: #ff7b72; }
+.syntax-string { color: #a5d6ff; }
+.syntax-number { color: #79c0ff; }
+.syntax-function { color: #d2a8ff; }
+.syntax-property { color: #79c0ff; }
+.syntax-comment { color: #8b949e; font-style: italic; }
+.syntax-variable { color: #ffa657; }
+.syntax-operator { color: #ff7b72; }
+.syntax-punctuation { color: #c9d1d9; }
+</style>
+</head>
+
+<body>
+<div class="slide-container">
+
+<div class="slide-header">
+  <h1 class="slide-title">Sample Node.js Express App (Minimal)</h1>
+  <div class="title-accent"></div>
+</div>
+
+<div class="content-wrapper">
+
+<!-- ===== package.json ===== -->
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-left">
+      <i class="fas fa-file-code filename-icon"></i>
+      <span class="filename-text">package.json</span>
+    </div>
+    <div class="code-actions">
+      <span class="code-language">JSON</span>
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    </div>
+  </div>
+
+  <div class="code-body">
+    <div class="code-line"><span class="line-number">1</span><span class="line-content">{</span></div>
+    <div class="code-line"><span class="line-number">2</span><span class="line-content">  "name": "node-web",</span></div>
+    <div class="code-line"><span class="line-number">3</span><span class="line-content">  "version": "1.0.0",</span></div>
+    <div class="code-line"><span class="line-number">4</span><span class="line-content">  "main": "server.js",</span></div>
+    <div class="code-line"><span class="line-number">5</span><span class="line-content">  "scripts": {</span></div>
+    <div class="code-line"><span class="line-number">6</span><span class="line-content">    "start": "node server.js"</span></div>
+    <div class="code-line"><span class="line-number">7</span><span class="line-content">  },</span></div>
+    <div class="code-line"><span class="line-number">8</span><span class="line-content">  "dependencies": {</span></div>
+    <div class="code-line"><span class="line-number">9</span><span class="line-content">    "express": "^4.18.2"</span></div>
+    <div class="code-line"><span class="line-number">10</span><span class="line-content">  }</span></div>
+    <div class="code-line"><span class="line-number">11</span><span class="line-content">}</span></div>
+  </div>
+</div>
+
+<!-- ===== server.js ===== -->
+<div class="code-container">
+  <div class="code-header">
+    <div class="code-left">
+      <i class="fab fa-node-js filename-icon"></i>
+      <span class="filename-text">server.js</span>
+    </div>
+    <div class="code-actions">
+      <span class="code-language">JavaScript</span>
+      <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+    </div>
+  </div>
+
+  <div class="code-body">
+    <div class="code-line"><span class="line-number">1</span><span class="line-content">const express = require('express');</span></div>
+    <div class="code-line"><span class="line-number">2</span><span class="line-content">const app = express();</span></div>
+    <div class="code-line"><span class="line-number">3</span><span class="line-content">const port = process.env.PORT || 3000;</span></div>
+    <div class="code-line"><span class="line-number">4</span><span class="line-content"></span></div>
+    <div class="code-line"><span class="line-number">5</span><span class="line-content">// Middleware</span></div>
+    <div class="code-line"><span class="line-number">6</span><span class="line-content">app.use(express.json());</span></div>
+    <div class="code-line"><span class="line-number">7</span><span class="line-content"></span></div>
+    <div class="code-line"><span class="line-number">8</span><span class="line-content">// Routes</span></div>
+    <div class="code-line"><span class="line-number">9</span><span class="line-content">app.get('/', (req, res) => {</span></div>
+    <div class="code-line"><span class="line-number">10</span><span class="line-content">  res.send('Hello Docker!');</span></div>
+    <div class="code-line"><span class="line-number">11</span><span class="line-content">});</span></div>
+    <div class="code-line"><span class="line-number">12</span><span class="line-content"></span></div>
+    <div class="code-line"><span class="line-number">13</span><span class="line-content">app.get('/health', (req, res) => {</span></div>
+    <div class="code-line"><span class="line-number">14</span><span class="line-content">  res.status(200).json({ status: 'UP' });</span></div>
+    <div class="code-line"><span class="line-number">15</span><span class="line-content">});</span></div>
+    <div class="code-line"><span class="line-number">16</span><span class="line-content"></span></div>
+    <div class="code-line"><span class="line-number">17</span><span class="line-content">app.listen(port, () => {</span></div>
+    <div class="code-line"><span class="line-number">18</span><span class="line-content">  console.log(`Server running on port ${port}`);</span></div>
+    <div class="code-line"><span class="line-number">19</span><span class="line-content">});</span></div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+function copyCode(button) {
+  const codeBody = button.closest('.code-container').querySelector('.code-body');
+  let code = '';
+
+  codeBody.querySelectorAll('.line-content').forEach(line => {
+    code += line.innerText + '\\n';
+  });
+
+  navigator.clipboard.writeText(code);
+
+  button.innerText = 'Copied!';
+  setTimeout(() => button.innerText = 'Copy', 1500);
+}
+</script>
+
+</body>
+</html>

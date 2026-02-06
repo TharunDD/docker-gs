@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>Lab 1 Checkpoint and Common Errors</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Roboto+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        display: flex;
+        flex-direction: column;
+        background: #0d1117;
+        color: #ffffff;
+    }
+    .slide-header {
+        padding: 35px 80px 20px 80px;
+        background: #161b22;
+        border-bottom: 3px solid #f78166;
+    }
+    .checkpoint-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #238636;
+        color: #ffffff;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+    }
+    .badge-icon {
+        font-size: 16px;
+    }
+    .slide-title {
+        font-size: 38px;
+        font-weight: 800;
+        color: #ffffff;
+    }
+    .content-wrapper {
+        flex: 1;
+        padding: 30px 80px 40px 80px;
+        display: flex;
+        gap: 30px;
+        overflow-y: auto;
+    }
+    .left-column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+    .right-column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+    .checkpoint-box {
+        background: #1a1f26;
+        border: 3px solid #238636;
+        border-radius: 12px;
+        padding: 24px 28px;
+    }
+    .checkpoint-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+    .checkpoint-icon {
+        font-size: 28px;
+        color: #238636;
+    }
+    .checkpoint-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #238636;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .checkpoint-content {
+        background: #0d1117;
+        border-radius: 8px;
+        padding: 16px 20px;
+    }
+    .checkpoint-text {
+        font-size: 16px;
+        color: #c9d1d9;
+        line-height: 1.6;
+        margin-bottom: 12px;
+    }
+    .checkpoint-command {
+        font-family: 'Roboto Mono', monospace;
+        font-size: 15px;
+        color: #238636;
+        font-weight: 600;
+        background: #161b22;
+        padding: 10px 16px;
+        border-radius: 6px;
+        border: 1px solid #238636;
+    }
+    .issues-section {
+        background: #161b22;
+        border-radius: 12px;
+        padding: 24px 28px;
+        border-left: 4px solid #f78166;
+    }
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+    .section-icon {
+        font-size: 24px;
+        color: #f78166;
+    }
+    .section-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #f78166;
+    }
+    .issues-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+    .issue-item {
+        background: #1a1f26;
+        border: 2px solid #f78166;
+        border-radius: 8px;
+        padding: 16px 20px;
+    }
+    .issue-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+    .issue-icon {
+        font-size: 20px;
+        color: #f78166;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+    .issue-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.4;
+    }
+    .issue-solution {
+        margin-left: 32px;
+        padding-left: 16px;
+        border-left: 2px solid #30363d;
+    }
+    .solution-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #58a6ff;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+    }
+    .solution-text {
+        font-size: 14px;
+        color: #c9d1d9;
+        line-height: 1.5;
+    }
+    .solution-command {
+        font-family: 'Roboto Mono', monospace;
+        font-size: 13px;
+        color: #58a6ff;
+        background: #0d1117;
+        padding: 8px 12px;
+        border-radius: 4px;
+        margin-top: 6px;
+        border: 1px solid #30363d;
+    }
+    .stretch-section {
+        background: #161b22;
+        border-radius: 12px;
+        padding: 24px 28px;
+        border-left: 4px solid #2496ED;
+    }
+    .stretch-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+    .stretch-icon {
+        font-size: 24px;
+        color: #2496ED;
+    }
+    .stretch-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #2496ED;
+    }
+    .stretch-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .stretch-item {
+        background: #1a1f26;
+        border: 2px solid #2496ED;
+        border-radius: 8px;
+        padding: 16px 20px;
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+    }
+    .stretch-number {
+        width: 28px;
+        height: 28px;
+        background: #2496ED;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 700;
+        color: #ffffff;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+    .stretch-content {
+        flex: 1;
+    }
+    .stretch-text {
+        font-size: 15px;
+        color: #c9d1d9;
+        line-height: 1.6;
+        font-weight: 600;
+    }
+    .stretch-detail {
+        font-size: 13px;
+        color: #8b949e;
+        margin-top: 6px;
+        line-height: 1.5;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="slide-header">
+<div class="checkpoint-badge">
+<span class="badge-icon"><i class="fas fa-clipboard-check"></i></span>
+<p>Lab 1 Checkpoint</p>
+</div>
+<h1 class="slide-title">
+<p>Verification &amp; Troubleshooting</p>
+</h1>
+</div>
+<div class="content-wrapper">
+<div class="left-column">
+<div class="checkpoint-box">
+<div class="checkpoint-header">
+<span class="checkpoint-icon"><i class="fas fa-check-circle"></i></span>
+<div class="checkpoint-title">
+<p>Checkpoint</p>
+</div>
+</div>
+<div class="checkpoint-content">
+<div class="checkpoint-text">
+<p>Verify your containerized app is running successfully:</p>
+</div>
+<div class="checkpoint-command">
+<p>curl http://localhost:3000</p>
+</div>
+<div class="checkpoint-text" style="margin-top: 12px; font-weight: 600; color: #238636;">
+<p>✓ Expected: Returns "Hello Docker!"</p>
+</div>
+</div>
+</div>
+<div class="issues-section">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-exclamation-triangle"></i></span>
+<div class="section-title">
+<p>Common Issues</p>
+</div>
+</div>
+<div class="issues-list">
+<div class="issue-item">
+<div class="issue-header">
+<span class="issue-icon"><i class="fas fa-times-circle"></i></span>
+<div class="issue-title">
+<p>Port already in use</p>
+</div>
+</div>
+<div class="issue-solution">
+<div class="solution-label">
+<p>Solution</p>
+</div>
+<div class="solution-text">
+<p>Change the host port mapping to an available port:</p>
+</div>
+<div class="solution-command">
+<p>docker run -p 8080:3000 node-web:1.0</p>
+</div>
+</div>
+</div>
+<div class="issue-item">
+<div class="issue-header">
+<span class="issue-icon"><i class="fas fa-times-circle"></i></span>
+<div class="issue-title">
+<p>Missing dependencies or build fails</p>
+</div>
+</div>
+<div class="issue-solution">
+<div class="solution-label">
+<p>Solution</p>
+</div>
+<div class="solution-text">
+<p>Ensure npm ci ran successfully during build. Check .dockerignore doesn't exclude necessary files. Rebuild with --no-cache if needed.</p>
+</div>
+</div>
+</div>
+<div class="issue-item">
+<div class="issue-header">
+<span class="issue-icon"><i class="fas fa-times-circle"></i></span>
+<div class="issue-title">
+<p>Application crashes on startup</p>
+</div>
+</div>
+<div class="issue-solution">
+<div class="solution-label">
+<p>Solution</p>
+</div>
+<div class="solution-text">
+<p>Check container logs for error messages:</p>
+</div>
+<div class="solution-command">
+<p>docker logs node-web</p>
+</div>
+<div class="solution-text" style="margin-top: 8px;">
+<p>Verify package.json scripts and server.js syntax</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="right-column">
+<div class="stretch-section">
+<div class="stretch-header">
+<span class="stretch-icon"><i class="fas fa-rocket"></i></span>
+<div class="stretch-title">
+<p>Stretch Tasks</p>
+</div>
+</div>
+<div class="stretch-list">
+<div class="stretch-item">
+<div class="stretch-number">
+<p>1</p>
+</div>
+<div class="stretch-content">
+<div class="stretch-text">
+<p>Add a HEALTHCHECK to your Dockerfile</p>
+</div>
+<div class="stretch-detail">
+<p>Use HEALTHCHECK instruction to test if the container is healthy by checking if the endpoint responds correctly. Example: HEALTHCHECK CMD curl -f http://localhost:3000/ || exit 1</p>
+</div>
+</div>
+</div>
+<div class="stretch-item">
+<div class="stretch-number">
+<p>2</p>
+</div>
+<div class="stretch-content">
+<div class="stretch-text">
+<p>Run container as non-root user</p>
+</div>
+<div class="stretch-detail">
+<p>Add USER node instruction to your Dockerfile after installing dependencies. This follows the principle of least privilege and improves security. Ensure file permissions allow the node user to read app files.</p>
+</div>
+</div>
+</div>
+<div class="stretch-item">
+<div class="stretch-number">
+<p>3</p>
+</div>
+<div class="stretch-content">
+<div class="stretch-text">
+<p>Experiment with layer caching</p>
+</div>
+<div class="stretch-detail">
+<p>Modify server.js and rebuild. Notice how Docker uses cached layers for dependencies. Then modify package.json to see all subsequent layers rebuild.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>Node.js Dockerfile Best Practices</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        display: flex;
+        flex-direction: column;
+        background: #0d1117;
+        color: #ffffff;
+    }
+    .slide-header {
+        padding: 50px 80px 30px 80px;
+    }
+    .slide-title {
+        font-size: 42px;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 12px;
+    }
+    .title-accent {
+        width: 80px;
+        height: 5px;
+        background: #2496ED;
+    }
+    .content-wrapper {
+        flex: 1;
+        padding: 0 80px 50px 80px;
+        display: flex;
+        gap: 50px;
+    }
+    .column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+    .content-block {
+        background: #161b22;
+        border-radius: 12px;
+        padding: 28px;
+        border-left: 4px solid #2496ED;
+    }
+    .block-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #2496ED;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .block-icon {
+        font-size: 24px;
+    }
+    .block-content {
+        font-size: 16px;
+        color: #c9d1d9;
+        line-height: 1.6;
+    }
+    .bullet-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .bullet-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .bullet-dot {
+        width: 8px;
+        height: 8px;
+        background: #2496ED;
+        border-radius: 50%;
+        margin-top: 6px;
+        flex-shrink: 0;
+    }
+    .bullet-text {
+        font-size: 15px;
+        color: #c9d1d9;
+        line-height: 1.5;
+    }
+    .code-inline {
+        background: #0d1117;
+        color: #58a6ff;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: 'Roboto Mono', monospace;
+        font-size: 14px;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="slide-header">
+<h1 class="slide-title">
+<p>Node.js Dockerfile Best Practices</p>
+</h1>
+<div class="title-accent"></div>
+</div>
+<div class="content-wrapper">
+<div class="column">
+<div class="content-block">
+<div class="block-title">
+<span class="block-icon"><i class="fas fa-mountain"></i></span>
+<p>Use Alpine Base Images</p>
+</div>
+<div class="block-content">
+<div class="bullet-list">
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p>Alpine Linux images are minimal (~5MB base) compared to full Debian/Ubuntu images (100MB+)</p>
+</div>
+</div>
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p>Use <span class="code-inline">node:18-alpine</span> or <span class="code-inline">node:20-alpine</span> for smaller image sizes</p>
+</div>
+</div>
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p>Faster pull times and reduced attack surface</p>
+</div>
+</div>
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p>Note: May need to install additional dependencies for native modules</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="content-block">
+<div class="block-title">
+<span class="block-icon"><i class="fas fa-layer-group"></i></span>
+<p>Leverage Layer Caching</p>
+</div>
+<div class="block-content">
+<div class="bullet-list">
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p>Copy <span class="code-inline">package*.json</span> files BEFORE copying application code</p>
+</div>
+</div>
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p>Docker caches layers; dependencies install layer won't rebuild if only app code changes</p>
+</div>
+</div>
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p>Dramatically speeds up rebuilds during development</p>
+</div>
+</div>
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p>Order: COPY package*.json → RUN npm ci → COPY app code</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="column">
+<div class="content-block">
+<div class="block-title">
+<span class="block-icon"><i class="fas fa-download"></i></span>
+<p>Use npm ci for Reproducible Installs</p>
+</div>
+<div class="block-content">
+<div class="bullet-list">
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p><span class="code-inline">npm ci</span> is faster and more reliable than <span class="code-inline">npm install</span></p>
+</div>
+</div>
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p>Installs exact versions from package-lock.json, ensuring consistency</p>
+</div>
+</div>
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p>Use <span class="code-inline">--only=production</span> flag to skip devDependencies</p>
+</div>
+</div>
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p>Removes node_modules before install, preventing conflicts</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="content-block">
+<div class="block-title">
+<span class="block-icon"><i class="fas fa-shield-alt"></i></span>
+<p>Security Best Practices</p>
+</div>
+<div class="block-content">
+<div class="bullet-list">
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p>Set <span class="code-inline">NODE_ENV=production</span> for production builds</p>
+</div>
+</div>
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p>Run as non-root user: add <span class="code-inline">USER node</span> before CMD</p>
+</div>
+</div>
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p>Pin major Node versions: <span class="code-inline">node:18-alpine</span> not <span class="code-inline">node:latest</span></p>
+</div>
+</div>
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p>Use multi-stage builds to separate build-time and runtime dependencies</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

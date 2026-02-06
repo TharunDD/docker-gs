@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>Storage Permissions and Common Issues</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Roboto+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        display: flex;
+        flex-direction: column;
+        background: #0d1117;
+        color: #ffffff;
+    }
+    .slide-header {
+        padding: 35px 80px 20px 80px;
+        background: #161b22;
+        border-bottom: 3px solid #f78166;
+    }
+    .checkpoint-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #d29922;
+        color: #ffffff;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+    }
+    .badge-icon {
+        font-size: 16px;
+    }
+    .slide-title {
+        font-size: 38px;
+        font-weight: 800;
+        color: #ffffff;
+    }
+    .content-wrapper {
+        flex: 1;
+        padding: 30px 80px 40px 80px;
+        display: flex;
+        gap: 30px;
+        overflow-y: auto;
+    }
+    .left-column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+    .right-column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+    .checkpoint-box {
+        background: #1a1f26;
+        border: 3px solid #d29922;
+        border-radius: 12px;
+        padding: 24px 28px;
+    }
+    .checkpoint-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+    .checkpoint-icon {
+        font-size: 28px;
+        color: #d29922;
+    }
+    .checkpoint-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #d29922;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .checkpoint-content {
+        background: #0d1117;
+        border-radius: 8px;
+        padding: 16px 20px;
+    }
+    .checkpoint-text {
+        font-size: 16px;
+        color: #c9d1d9;
+        line-height: 1.6;
+        margin-bottom: 12px;
+    }
+    .checkpoint-command {
+        font-family: 'Roboto Mono', monospace;
+        font-size: 15px;
+        color: #d29922;
+        font-weight: 600;
+        background: #161b22;
+        padding: 10px 16px;
+        border-radius: 6px;
+        border: 1px solid #d29922;
+    }
+    .issues-section {
+        background: #161b22;
+        border-radius: 12px;
+        padding: 24px 28px;
+        border-left: 4px solid #f78166;
+    }
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+    .section-icon {
+        font-size: 24px;
+        color: #f78166;
+    }
+    .section-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #f78166;
+    }
+    .issues-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+    .issue-item {
+        background: #1a1f26;
+        border: 2px solid #f78166;
+        border-radius: 8px;
+        padding: 16px 20px;
+    }
+    .issue-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+    .issue-icon {
+        font-size: 20px;
+        color: #f78166;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+    .issue-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.4;
+    }
+    .issue-solution {
+        margin-left: 32px;
+        padding-left: 16px;
+        border-left: 2px solid #30363d;
+    }
+    .solution-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #58a6ff;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+    }
+    .solution-text {
+        font-size: 14px;
+        color: #c9d1d9;
+        line-height: 1.5;
+    }
+    .solution-command {
+        font-family: 'Roboto Mono', monospace;
+        font-size: 13px;
+        color: #58a6ff;
+        background: #0d1117;
+        padding: 8px 12px;
+        border-radius: 4px;
+        margin-top: 6px;
+        border: 1px solid #30363d;
+    }
+    .stretch-section {
+        background: #161b22;
+        border-radius: 12px;
+        padding: 24px 28px;
+        border-left: 4px solid #2496ED;
+    }
+    .stretch-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+    .stretch-icon {
+        font-size: 24px;
+        color: #2496ED;
+    }
+    .stretch-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #2496ED;
+    }
+    .stretch-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .stretch-item {
+        background: #1a1f26;
+        border: 2px solid #2496ED;
+        border-radius: 8px;
+        padding: 16px 20px;
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+    }
+    .stretch-number {
+        width: 28px;
+        height: 28px;
+        background: #2496ED;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 700;
+        color: #ffffff;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+    .stretch-content {
+        flex: 1;
+    }
+    .stretch-text {
+        font-size: 15px;
+        color: #c9d1d9;
+        line-height: 1.6;
+        font-weight: 600;
+    }
+    .stretch-detail {
+        font-size: 13px;
+        color: #8b949e;
+        margin-top: 6px;
+        line-height: 1.5;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="slide-header">
+<div class="checkpoint-badge">
+<span class="badge-icon"><i class="fas fa-shield-alt"></i></span>
+<p>Permissions Guide</p>
+</div>
+<h1 class="slide-title">
+<p>Storage Permissions and Common Issues</p>
+</h1>
+</div>
+<div class="content-wrapper">
+<div class="left-column">
+<div class="checkpoint-box">
+<div class="checkpoint-header">
+<span class="checkpoint-icon"><i class="fas fa-info-circle"></i></span>
+<div class="checkpoint-title">
+<p>Understanding the Issue</p>
+</div>
+</div>
+<div class="checkpoint-content">
+<div class="checkpoint-text">
+<p>Containers run with specific user IDs (UID) and group IDs (GID) that may not match your host system, causing permission denied errors when accessing bind mounts.</p>
+</div>
+<div class="checkpoint-text" style="margin-top: 12px; font-weight: 600; color: #d29922;">
+<p><i class="fas fa-exclamation-circle"></i> Most common on Linux; less frequent on Docker Desktop (Mac/Win)</p>
+</div>
+</div>
+</div>
+<div class="issues-section">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-exclamation-triangle"></i></span>
+<div class="section-title">
+<p>Linux UID/GID Issues</p>
+</div>
+</div>
+<div class="issues-list">
+<div class="issue-item">
+<div class="issue-header">
+<span class="issue-icon"><i class="fas fa-times-circle"></i></span>
+<div class="issue-title">
+<p>Permission denied on bind mount</p>
+</div>
+</div>
+<div class="issue-solution">
+<div class="solution-label">
+<p>Solution</p>
+</div>
+<div class="solution-text">
+<p>Run container with matching host UID/GID:</p>
+</div>
+<div class="solution-command">
+<p>docker run -u $(id -u):$(id -g) -v $(pwd):/app node:18-alpine sh</p>
+</div>
+</div>
+</div>
+<div class="issue-item">
+<div class="issue-header">
+<span class="issue-icon"><i class="fas fa-times-circle"></i></span>
+<div class="issue-title">
+<p>Container user cannot write to mounted directory</p>
+</div>
+</div>
+<div class="issue-solution">
+<div class="solution-label">
+<p>Solution</p>
+</div>
+<div class="solution-text">
+<p>Match the USER in Dockerfile to your host user, or use chown in Dockerfile to set proper ownership:</p>
+</div>
+<div class="solution-command">
+<p>RUN chown -R node:node /app</p>
+</div>
+<div class="solution-text" style="margin-top: 8px;">
+<p>Then run as: USER node</p>
+</div>
+</div>
+</div>
+<div class="issue-item">
+<div class="issue-header">
+<span class="issue-icon"><i class="fas fa-times-circle"></i></span>
+<div class="issue-title">
+<p>SELinux blocking mount access (RHEL/CentOS/Fedora)</p>
+</div>
+</div>
+<div class="issue-solution">
+<div class="solution-label">
+<p>Solution</p>
+</div>
+<div class="solution-text">
+<p>Add :z or :Z flag to relabel the mount for SELinux:</p>
+</div>
+<div class="solution-command">
+<p>docker run -v $(pwd):/app:z node:18-alpine sh</p>
+</div>
+<div class="solution-text" style="margin-top: 8px;">
+<p>:z for shared, :Z for private (exclusive to container)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="right-column">
+<div class="stretch-section">
+<div class="stretch-header">
+<span class="stretch-icon"><i class="fas fa-desktop"></i></span>
+<div class="stretch-title">
+<p>Windows &amp; Mac Considerations</p>
+</div>
+</div>
+<div class="stretch-list">
+<div class="stretch-item">
+<div class="stretch-number">
+<p>1</p>
+</div>
+<div class="stretch-content">
+<div class="stretch-text">
+<p>Path format differences</p>
+</div>
+<div class="stretch-detail">
+<p>Windows PowerShell: -v ${PWD}:/app<br/>Windows CMD: -v %cd%:/app<br/>Linux/Mac: -v $(pwd):/app<br/>Ensure correct path separators and drive letters on Windows (C:/path/to/dir)</p>
+</div>
+</div>
+</div>
+<div class="stretch-item">
+<div class="stretch-number">
+<p>2</p>
+</div>
+<div class="stretch-content">
+<div class="stretch-text">
+<p>Line ending issues (CRLF vs LF)</p>
+</div>
+<div class="stretch-detail">
+<p>Windows text files use CRLF, Linux containers expect LF. Configure Git: git config --global core.autocrlf input to avoid script execution errors.</p>
+</div>
+</div>
+</div>
+<div class="stretch-item">
+<div class="stretch-number">
+<p>3</p>
+</div>
+<div class="stretch-content">
+<div class="stretch-text">
+<p>Performance on Docker Desktop</p>
+</div>
+<div class="stretch-detail">
+<p>Bind mounts on Mac/Windows are slower than Linux due to filesystem layer. Use named volumes for databases, or enable experimental features like VirtioFS (Mac) for better performance.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="issues-section" style="border-left-color: #238636;">
+<div class="section-header">
+<span class="section-icon" style="color: #238636;"><i class="fas fa-check-circle"></i></span>
+<div class="section-title" style="color: #238636;">
+<p>Best Practices</p>
+</div>
+</div>
+<div class="issues-list">
+<div class="issue-item" style="border-color: #238636;">
+<div class="issue-header">
+<span class="issue-icon" style="color: #238636;"><i class="fas fa-lightbulb"></i></span>
+<div class="issue-title">
+<p>Document your mount points and ownership requirements in README</p>
+</div>
+</div>
+</div>
+<div class="issue-item" style="border-color: #238636;">
+<div class="issue-header">
+<span class="issue-icon" style="color: #238636;"><i class="fas fa-lightbulb"></i></span>
+<div class="issue-title">
+<p>Use named volumes for databases; bind mounts for dev code only</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

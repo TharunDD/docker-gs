@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>Docker Architecture</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        display: flex;
+        flex-direction: column;
+        background: #0d1117;
+        color: #ffffff;
+    }
+    .slide-header {
+        padding: 40px 80px 20px 80px;
+    }
+    .slide-title {
+        font-size: 42px;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 12px;
+    }
+    .title-accent {
+        width: 80px;
+        height: 5px;
+        background: #2496ED;
+    }
+    .diagram-container {
+        flex: 1;
+        padding: 20px 80px 50px 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+    .architecture-grid {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        grid-template-columns: 280px 1fr 280px;
+        grid-template-rows: repeat(3, 1fr);
+        gap: 30px;
+        position: relative;
+    }
+    .arch-component {
+        background: #161b22;
+        border: 2px solid #2496ED;
+        border-radius: 12px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+        position: relative;
+    }
+    .arch-component-large {
+        grid-column: 2 / 3;
+        grid-row: 1 / 4;
+        background: #1a1f26;
+        border: 3px solid #2496ED;
+    }
+    .component-icon {
+        font-size: 36px;
+        color: #2496ED;
+    }
+    .component-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #ffffff;
+    }
+    .component-desc {
+        font-size: 13px;
+        color: #8b949e;
+        line-height: 1.4;
+    }
+    .daemon-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+        height: 100%;
+    }
+    .daemon-title-section {
+        text-align: center;
+    }
+    .daemon-title {
+        font-size: 28px;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 8px;
+    }
+    .daemon-subtitle {
+        font-size: 14px;
+        color: #8b949e;
+    }
+    .daemon-components {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 16px;
+        flex: 1;
+    }
+    .daemon-item {
+        background: #0d1117;
+        border: 2px solid #30363d;
+        border-radius: 8px;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+    .daemon-item-icon {
+        font-size: 28px;
+        color: #2496ED;
+    }
+    .daemon-item-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #ffffff;
+    }
+    .daemon-item-desc {
+        font-size: 11px;
+        color: #8b949e;
+        text-align: center;
+        line-height: 1.3;
+    }
+    .arrow {
+        position: absolute;
+        color: #2496ED;
+        font-size: 24px;
+        z-index: 10;
+    }
+    .arrow-right {
+        right: -36px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    .arrow-left {
+        left: -36px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    .arrow-down {
+        bottom: -36px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .arrow-up {
+        top: -36px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="slide-header">
+<h1 class="slide-title">
+<p>Docker Architecture</p>
+</h1>
+<div class="title-accent"></div>
+</div>
+<div class="diagram-container">
+<div class="architecture-grid">
+<div class="arch-component" style="grid-column: 1; grid-row: 2;">
+<div class="component-icon">
+<i class="fas fa-terminal"></i>
+</div>
+<div class="component-title">
+<p>Docker Client</p>
+</div>
+<div class="component-desc">
+<p>CLI interface<br/>(docker commands)</p>
+</div>
+<div class="arrow arrow-right">
+<i class="fas fa-arrow-right"></i>
+</div>
+</div>
+<div class="arch-component-large">
+<div class="daemon-inner">
+<div class="daemon-title-section">
+<div class="daemon-title">
+<p>Docker Daemon</p>
+</div>
+<div class="daemon-subtitle">
+<p>Core engine managing all Docker objects</p>
+</div>
+</div>
+<div class="daemon-components">
+<div class="daemon-item">
+<div class="daemon-item-icon">
+<i class="fas fa-layer-group"></i>
+</div>
+<div class="daemon-item-title">
+<p>Images</p>
+</div>
+<div class="daemon-item-desc">
+<p>Read-only templates with layers</p>
+</div>
+</div>
+<div class="daemon-item">
+<div class="daemon-item-icon">
+<i class="fas fa-cube"></i>
+</div>
+<div class="daemon-item-title">
+<p>Containers</p>
+</div>
+<div class="daemon-item-desc">
+<p>Running instances of images</p>
+</div>
+</div>
+<div class="daemon-item">
+<div class="daemon-item-icon">
+<i class="fas fa-network-wired"></i>
+</div>
+<div class="daemon-item-title">
+<p>Networking</p>
+</div>
+<div class="daemon-item-desc">
+<p>Bridge, host, overlay networks</p>
+</div>
+</div>
+<div class="daemon-item">
+<div class="daemon-item-icon">
+<i class="fas fa-hdd"></i>
+</div>
+<div class="daemon-item-title">
+<p>Storage</p>
+</div>
+<div class="daemon-item-desc">
+<p>Volumes and bind mounts</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="arch-component" style="grid-column: 3; grid-row: 2;">
+<div class="component-icon">
+<i class="fas fa-cloud"></i>
+</div>
+<div class="component-title">
+<p>Registry</p>
+</div>
+<div class="component-desc">
+<p>Docker Hub, GHCR,<br/>ECR, private registries</p>
+</div>
+<div class="arrow arrow-left">
+<i class="fas fa-arrow-left"></i>
+</div>
+</div>
+<div class="arch-component" style="grid-column: 3; grid-row: 1;">
+<div class="component-icon">
+<i class="fas fa-upload"></i>
+</div>
+<div class="component-title">
+<p>Push</p>
+</div>
+<div class="component-desc">
+<p>Upload images to registry</p>
+</div>
+<div class="arrow arrow-down" style="color: #58a6ff;">
+<i class="fas fa-arrow-down"></i>
+</div>
+</div>
+<div class="arch-component" style="grid-column: 3; grid-row: 3;">
+<div class="component-icon">
+<i class="fas fa-download"></i>
+</div>
+<div class="component-title">
+<p>Pull</p>
+</div>
+<div class="component-desc">
+<p>Download images from registry</p>
+</div>
+<div class="arrow arrow-up" style="color: #58a6ff;">
+<i class="fas fa-arrow-up"></i>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

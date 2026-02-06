@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>Docker Network Commands</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Roboto+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        display: flex;
+        flex-direction: column;
+        background: #0d1117;
+        color: #ffffff;
+    }
+    .slide-header {
+        padding: 40px 80px 25px 80px;
+    }
+    .slide-title {
+        font-size: 42px;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 12px;
+    }
+    .title-accent {
+        width: 80px;
+        height: 5px;
+        background: #2496ED;
+    }
+    .content-wrapper {
+        flex: 1;
+        padding: 0 80px 45px 80px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        overflow-y: auto;
+    }
+    .command-section {
+        background: #161b22;
+        border-radius: 10px;
+        padding: 20px 24px;
+        border-left: 4px solid #2496ED;
+    }
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+    }
+    .section-icon {
+        font-size: 20px;
+        color: #2496ED;
+    }
+    .section-title {
+        font-size: 19px;
+        font-weight: 700;
+        color: #ffffff;
+    }
+    .section-desc {
+        font-size: 14px;
+        color: #8b949e;
+        margin-bottom: 14px;
+        line-height: 1.5;
+    }
+    .command-block {
+        background: #0d1117;
+        border: 1px solid #30363d;
+        border-radius: 8px;
+        padding: 14px 18px;
+        font-family: 'Roboto Mono', monospace;
+        margin-bottom: 10px;
+    }
+    .command-block:last-child {
+        margin-bottom: 0;
+    }
+    .command-line {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 6px;
+    }
+    .command-line:last-child {
+        margin-bottom: 0;
+    }
+    .command-prompt {
+        color: #2496ED;
+        font-weight: 600;
+        font-size: 15px;
+    }
+    .command-text {
+        color: #c9d1d9;
+        font-size: 14px;
+        font-weight: 500;
+    }
+    .command-comment {
+        color: #8b949e;
+        font-size: 13px;
+        font-style: italic;
+        margin-left: 32px;
+    }
+    .two-column-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+    .note-box {
+        background: #1a1f26;
+        border: 1px solid #2496ED;
+        border-radius: 8px;
+        padding: 12px 16px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    .note-icon {
+        font-size: 16px;
+        color: #2496ED;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+    .note-text {
+        font-size: 13px;
+        color: #c9d1d9;
+        line-height: 1.5;
+    }
+    .note-label {
+        font-weight: 700;
+        color: #ffffff;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="slide-header">
+<h1 class="slide-title">
+<p>Docker Network Commands</p>
+</h1>
+<div class="title-accent"></div>
+</div>
+<div class="content-wrapper">
+<div class="two-column-grid">
+<div class="command-section">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-list"></i></span>
+<div class="section-title">
+<p>List Networks</p>
+</div>
+</div>
+<div class="section-desc">
+<p>View all Docker networks on your system:</p>
+</div>
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker network ls</p></span>
+</div>
+<div class="command-comment">
+<p># Shows network ID, name, driver, and scope</p>
+</div>
+</div>
+<div class="note-box">
+<span class="note-icon"><i class="fas fa-info-circle"></i></span>
+<div class="note-text">
+<p>Default networks: <span class="note-label">bridge</span>, <span class="note-label">host</span>, <span class="note-label">none</span></p>
+</div>
+</div>
+</div>
+<div class="command-section">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-search"></i></span>
+<div class="section-title">
+<p>Inspect Network</p>
+</div>
+</div>
+<div class="section-desc">
+<p>View detailed network configuration and connected containers:</p>
+</div>
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker network inspect app-net</p></span>
+</div>
+<div class="command-comment">
+<p># JSON output with subnet, gateway, containers</p>
+</div>
+</div>
+<div class="note-box">
+<span class="note-icon"><i class="fas fa-lightbulb"></i></span>
+<div class="note-text">
+<p>Shows IP addresses, DNS settings, and all attached containers</p>
+</div>
+</div>
+</div>
+</div>
+<div class="two-column-grid">
+<div class="command-section">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-plug"></i></span>
+<div class="section-title">
+<p>Connect Container</p>
+</div>
+</div>
+<div class="section-desc">
+<p>Attach a running container to a network:</p>
+</div>
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker network connect app-net node-web</p></span>
+</div>
+<div class="command-comment">
+<p># Connects node-web container to app-net network</p>
+</div>
+</div>
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker network connect --alias db app-net postgres</p></span>
+</div>
+<div class="command-comment">
+<p># Connect with custom DNS alias</p>
+</div>
+</div>
+</div>
+<div class="command-section">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-unlink"></i></span>
+<div class="section-title">
+<p>Disconnect Container</p>
+</div>
+</div>
+<div class="section-desc">
+<p>Detach a container from a network:</p>
+</div>
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker network disconnect app-net node-web</p></span>
+</div>
+<div class="command-comment">
+<p># Removes node-web from app-net</p>
+</div>
+</div>
+<div class="note-box">
+<span class="note-icon"><i class="fas fa-exclamation-triangle"></i></span>
+<div class="note-text">
+<p>Container must be stopped or have another network attached</p>
+</div>
+</div>
+</div>
+</div>
+<div class="command-section">
+<div class="section-header">
+<span class="section-icon"><i class="fas fa-trash-alt"></i></span>
+<div class="section-title">
+<p>Remove Network</p>
+</div>
+</div>
+<div class="section-desc">
+<p>Delete unused networks to clean up your system:</p>
+</div>
+<div class="two-column-grid" style="gap: 16px;">
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker network rm app-net</p></span>
+</div>
+<div class="command-comment">
+<p># Remove specific network (must be unused)</p>
+</div>
+</div>
+<div class="command-block">
+<div class="command-line">
+<span class="command-prompt"><p>$</p></span>
+<span class="command-text"><p>docker network prune</p></span>
+</div>
+<div class="command-comment">
+<p># Remove all unused networks</p>
+</div>
+</div>
+</div>
+<div class="note-box" style="margin-top: 12px;">
+<span class="note-icon"><i class="fas fa-shield-alt"></i></span>
+<div class="note-text">
+<p><span class="note-label">Cannot remove:</span> Networks with connected containers or default networks (bridge, host, none)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

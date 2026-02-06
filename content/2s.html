@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>Agenda and Time Allocation</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        display: flex;
+        flex-direction: column;
+        background: #0d1117;
+        color: #ffffff;
+    }
+    .slide-title {
+        font-size: 42px;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 8px;
+    }
+    .slide-subtitle {
+        font-size: 18px;
+        color: #8b949e;
+        margin-bottom: 40px;
+    }
+    .timeline-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .timeline-item {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        position: relative;
+    }
+    .timeline-icon {
+        width: 60px;
+        height: 60px;
+        background: #161b22;
+        border: 3px solid #2496ED;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: #2496ED;
+        flex-shrink: 0;
+    }
+    .timeline-content {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+    .timeline-text {
+        flex: 1;
+    }
+    .timeline-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 6px;
+    }
+    .timeline-desc {
+        font-size: 15px;
+        color: #8b949e;
+        line-height: 1.5;
+    }
+    .duration-badge {
+        background: #2496ED;
+        color: #ffffff;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 18px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    .duration-bar {
+        height: 8px;
+        background: #2496ED;
+        border-radius: 4px;
+        flex-shrink: 0;
+    }
+    .format-note {
+        background: #161b22;
+        border-left: 4px solid #2496ED;
+        padding: 16px 24px;
+        border-radius: 6px;
+        margin-top: 30px;
+    }
+    .format-icon {
+        color: #2496ED;
+        font-size: 20px;
+        margin-right: 12px;
+    }
+    .format-text {
+        font-size: 16px;
+        color: #ffffff;
+        font-weight: 600;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div style="flex: 1; padding: 50px 80px;">
+<div style="text-align: center; margin-bottom: 50px;">
+<h1 class="slide-title">
+<p>Agenda and Time Allocation</p>
+</h1>
+<div class="slide-subtitle">
+<p>120-minute comprehensive Docker workshop with hands-on practice</p>
+</div>
+</div>
+<div class="timeline-container">
+<div class="timeline-item">
+<div class="timeline-icon">
+<i class="fas fa-play"></i>
+</div>
+<div class="timeline-content">
+<div class="timeline-text">
+<div class="timeline-title">
+<p>Section 1: Introduction to Docker</p>
+</div>
+<div class="timeline-desc">
+<p>What Docker is • Core concepts • Architecture • Setup</p>
+</div>
+</div>
+<div class="duration-bar" style="width: 160px;"></div>
+<div class="duration-badge">
+<p>20 min</p>
+</div>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-icon">
+<i class="fas fa-code"></i>
+</div>
+<div class="timeline-content">
+<div class="timeline-text">
+<div class="timeline-title">
+<p>Section 2: Dockerizing a Node.js Application</p>
+</div>
+<div class="timeline-desc">
+<p>Dockerfile basics • Build &amp; run • Hands-on Lab 1 • Best practices</p>
+</div>
+</div>
+<div class="duration-bar" style="width: 320px;"></div>
+<div class="duration-badge">
+<p>40 min</p>
+</div>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-icon">
+<i class="fas fa-network-wired"></i>
+</div>
+<div class="timeline-content">
+<div class="timeline-text">
+<div class="timeline-title">
+<p>Section 3: Docker Networking Basics</p>
+</div>
+<div class="timeline-desc">
+<p>Bridge networks • Port mapping • Docker Compose • Hands-on Lab 2</p>
+</div>
+</div>
+<div class="duration-bar" style="width: 240px;"></div>
+<div class="duration-badge">
+<p>30 min</p>
+</div>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-icon">
+<i class="fas fa-database"></i>
+</div>
+<div class="timeline-content">
+<div class="timeline-text">
+<div class="timeline-title">
+<p>Section 4: Persistent Storage in Docker</p>
+</div>
+<div class="timeline-desc">
+<p>Volumes • Bind mounts • Hands-on Lab 3 with database • Best practices</p>
+</div>
+</div>
+<div class="duration-bar" style="width: 200px;"></div>
+<div class="duration-badge">
+<p>25 min</p>
+</div>
+</div>
+</div>
+<div class="timeline-item">
+<div class="timeline-icon">
+<i class="fas fa-shield-alt"></i>
+</div>
+<div class="timeline-content">
+<div class="timeline-text">
+<div class="timeline-title">
+<p>Closing: Security, Troubleshooting &amp; Q&amp;A</p>
+</div>
+<div class="timeline-desc">
+<p>Security basics • Common issues • Questions and discussion</p>
+</div>
+</div>
+<div class="duration-bar" style="width: 40px;"></div>
+<div class="duration-badge">
+<p>5 min</p>
+</div>
+</div>
+</div>
+</div>
+<div class="format-note">
+<div style="display: flex; align-items: center;">
+<span class="format-icon"><i class="fas fa-laptop-code"></i></span>
+<span class="format-text">
+<p>Format: Conceptual explanations + Hands-on labs with commands + Troubleshooting checkpoints</p>
+</span>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

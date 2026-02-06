@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>Bind Mounts Explained</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        display: flex;
+        flex-direction: column;
+        background: #0d1117;
+        color: #ffffff;
+    }
+    .slide-header {
+        padding: 50px 80px 30px 80px;
+    }
+    .slide-title {
+        font-size: 42px;
+        font-weight: 800;
+        color: #ffffff;
+        margin-bottom: 12px;
+    }
+    .title-accent {
+        width: 80px;
+        height: 5px;
+        background: #2496ED;
+    }
+    .content-wrapper {
+        flex: 1;
+        padding: 0 80px 50px 80px;
+        display: flex;
+        gap: 50px;
+    }
+    .column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+    .content-block {
+        background: #161b22;
+        border-radius: 12px;
+        padding: 28px;
+        border-left: 4px solid #2496ED;
+    }
+    .block-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #2496ED;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .block-icon {
+        font-size: 24px;
+    }
+    .block-content {
+        font-size: 16px;
+        color: #c9d1d9;
+        line-height: 1.6;
+    }
+    .definition-text {
+        font-size: 18px;
+        font-weight: 600;
+        color: #ffffff;
+        margin-bottom: 12px;
+    }
+    .bullet-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 12px;
+    }
+    .bullet-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .bullet-dot {
+        width: 8px;
+        height: 8px;
+        background: #2496ED;
+        border-radius: 50%;
+        margin-top: 6px;
+        flex-shrink: 0;
+    }
+    .bullet-text {
+        font-size: 15px;
+        color: #c9d1d9;
+        line-height: 1.5;
+    }
+    .code-example {
+        background: #0d1117;
+        border-radius: 8px;
+        padding: 16px;
+        margin-top: 16px;
+        font-family: 'Roboto Mono', monospace;
+        font-size: 13px;
+        color: #58a6ff;
+        border: 1px solid #30363d;
+    }
+    .pros-cons-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 12px;
+    }
+    .pros-section, .cons-section {
+        background: #0d1117;
+        border-radius: 8px;
+        padding: 20px;
+    }
+    .section-label {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .pros-label {
+        color: #3fb950;
+    }
+    .cons-label {
+        color: #f85149;
+    }
+    .section-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .section-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 14px;
+        color: #c9d1d9;
+        line-height: 1.5;
+    }
+    .pros-icon {
+        color: #3fb950;
+        font-size: 16px;
+        margin-top: 2px;
+    }
+    .cons-icon {
+        color: #f85149;
+        font-size: 16px;
+        margin-top: 2px;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="slide-header">
+<h1 class="slide-title">
+<p>Bind Mounts Explained</p>
+</h1>
+<div class="title-accent"></div>
+</div>
+<div class="content-wrapper">
+<div class="column">
+<div class="content-block">
+<div class="block-title">
+<span class="block-icon"><i class="fas fa-folder-open"></i></span>
+<p>What Are Bind Mounts?</p>
+</div>
+<div class="block-content">
+<div class="definition-text">
+<p>Maps a host directory or file directly into the container</p>
+</div>
+<p>Bind mounts create a direct link between a path on your host machine and a path inside the container. Changes made in either location are immediately reflected in the other.</p>
+</div>
+</div>
+<div class="content-block">
+<div class="block-title">
+<span class="block-icon"><i class="fas fa-terminal"></i></span>
+<p>Syntax Examples</p>
+</div>
+<div class="block-content">
+<div class="bullet-list">
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p><strong>Linux/Mac:</strong> Use $(pwd) for current directory</p>
+</div>
+</div>
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p><strong>Windows PowerShell:</strong> Use ${PWD} or %cd%</p>
+</div>
+</div>
+<div class="bullet-item">
+<div class="bullet-dot"></div>
+<div class="bullet-text">
+<p><strong>Syntax:</strong> -v /host/path:/container/path</p>
+</div>
+</div>
+</div>
+<div class="code-example">
+<p># Linux/Mac example</p>
+<p>docker run -v $(pwd):/app node:18-alpine</p>
+<p></p>
+<p># Windows PowerShell example</p>
+<p>docker run -v ${PWD}:/app node:18-alpine</p>
+</div>
+</div>
+</div>
+</div>
+<div class="column">
+<div class="content-block" style="flex: 1;">
+<div class="block-title">
+<span class="block-icon"><i class="fas fa-balance-scale"></i></span>
+<p>Pros and Cons</p>
+</div>
+<div class="block-content">
+<div class="pros-cons-grid">
+<div class="pros-section">
+<div class="section-label pros-label">
+<p><i class="fas fa-check-circle"></i></p>
+<p>Pros</p>
+</div>
+<div class="section-list">
+<div class="section-item">
+<span class="pros-icon"><i class="fas fa-plus"></i></span>
+<p><strong>Live code editing:</strong> Edit files on host and see changes instantly in container without rebuilding</p>
+</div>
+<div class="section-item">
+<span class="pros-icon"><i class="fas fa-plus"></i></span>
+<p><strong>Development workflow:</strong> Perfect for local development with hot-reload</p>
+</div>
+<div class="section-item">
+<span class="pros-icon"><i class="fas fa-plus"></i></span>
+<p><strong>Direct access:</strong> Easy to inspect, backup, or modify files from host</p>
+</div>
+<div class="section-item">
+<span class="pros-icon"><i class="fas fa-plus"></i></span>
+<p><strong>No Docker commands needed:</strong> Use native host tools to manage files</p>
+</div>
+</div>
+</div>
+<div class="cons-section">
+<div class="section-label cons-label">
+<p><i class="fas fa-exclamation-triangle"></i></p>
+<p>Cons</p>
+</div>
+<div class="section-list">
+<div class="section-item">
+<span class="cons-icon"><i class="fas fa-minus"></i></span>
+<p><strong>OS path differences:</strong> Windows vs Linux path formats can cause issues</p>
+</div>
+<div class="section-item">
+<span class="cons-icon"><i class="fas fa-minus"></i></span>
+<p><strong>Permission problems:</strong> Host UID/GID may not match container user</p>
+</div>
+<div class="section-item">
+<span class="cons-icon"><i class="fas fa-minus"></i></span>
+<p><strong>Less portable:</strong> Tied to host filesystem structure</p>
+</div>
+<div class="section-item">
+<span class="cons-icon"><i class="fas fa-minus"></i></span>
+<p><strong>Performance:</strong> Slower on Docker Desktop (Mac/Windows) due to virtualization layer</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

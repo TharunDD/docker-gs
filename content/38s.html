@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=1280, height=720" name="viewport"/>
+<title>Storage Best Practices</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Roboto+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    body {
+        font-family: 'Inter', sans-serif;
+        overflow: hidden;
+    }
+    .slide-container {
+        width: 1280px;
+        height: 720px;
+        display: flex;
+        flex-direction: column;
+        background: #0d1117;
+        color: #ffffff;
+    }
+    .slide-header {
+        padding: 35px 80px 20px 80px;
+        background: #161b22;
+        border-bottom: 3px solid #2496ED;
+    }
+    .recap-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #238636;
+        color: #ffffff;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+    }
+    .badge-icon {
+        font-size: 16px;
+    }
+    .slide-title {
+        font-size: 38px;
+        font-weight: 800;
+        color: #ffffff;
+    }
+    .content-wrapper {
+        flex: 1;
+        padding: 30px 80px 40px 80px;
+        display: flex;
+        gap: 30px;
+        overflow-y: auto;
+    }
+    .left-column {
+        flex: 1.3;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .right-column {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .summary-box {
+        background: #161b22;
+        border-radius: 12px;
+        padding: 24px 28px;
+        border-left: 4px solid #238636;
+    }
+    .summary-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+    .summary-icon {
+        font-size: 24px;
+        color: #238636;
+    }
+    .summary-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #238636;
+    }
+    .key-points {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+    .point-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        background: #1a1f26;
+        border: 2px solid #238636;
+        border-radius: 8px;
+        padding: 14px 18px;
+    }
+    .point-icon {
+        font-size: 20px;
+        color: #238636;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+    .point-text {
+        font-size: 15px;
+        color: #c9d1d9;
+        line-height: 1.6;
+        font-weight: 600;
+    }
+    .decision-section {
+        background: #161b22;
+        border-radius: 12px;
+        padding: 24px 28px;
+        border-left: 4px solid #f78166;
+    }
+    .decision-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+    .decision-icon {
+        font-size: 24px;
+        color: #f78166;
+    }
+    .decision-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #f78166;
+    }
+    .decision-options {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+    .option-card {
+        background: #1a1f26;
+        border: 2px solid #30363d;
+        border-radius: 10px;
+        padding: 16px 20px;
+    }
+    .option-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+    .option-icon {
+        font-size: 22px;
+        color: #f78166;
+    }
+    .option-name {
+        font-size: 18px;
+        font-weight: 800;
+        color: #ffffff;
+    }
+    .option-desc {
+        font-size: 14px;
+        color: #c9d1d9;
+        line-height: 1.5;
+        margin-bottom: 10px;
+    }
+    .use-when {
+        font-size: 13px;
+        color: #8b949e;
+        line-height: 1.5;
+    }
+    .use-label {
+        color: #f78166;
+        font-weight: 700;
+        display: inline;
+    }
+    .tips-section {
+        background: #161b22;
+        border-radius: 12px;
+        padding: 24px 28px;
+        border-left: 4px solid #2496ED;
+    }
+    .tips-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+    .tips-icon {
+        font-size: 24px;
+        color: #2496ED;
+    }
+    .tips-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: #2496ED;
+    }
+    .tips-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .tip-card {
+        background: #1a1f26;
+        border: 2px solid #2496ED;
+        border-radius: 8px;
+        padding: 12px 16px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .tip-icon {
+        font-size: 18px;
+        color: #2496ED;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+    .tip-text {
+        font-size: 14px;
+        color: #c9d1d9;
+        line-height: 1.5;
+    }
+</style>
+</head>
+<body>
+<div class="slide-container">
+<div class="slide-header">
+<div class="recap-badge">
+<span class="badge-icon"><i class="fas fa-check-circle"></i></span>
+<p>Best Practices</p>
+</div>
+<h1 class="slide-title">
+<p>Docker Storage Best Practices</p>
+</h1>
+</div>
+<div class="content-wrapper">
+<div class="left-column">
+<div class="summary-box">
+<div class="summary-header">
+<span class="summary-icon"><i class="fas fa-shield-alt"></i></span>
+<div class="summary-title">
+<p>Core Recommendations</p>
+</div>
+</div>
+<div class="key-points">
+<div class="point-item">
+<span class="point-icon"><i class="fas fa-database"></i></span>
+<div class="point-text">
+<p><strong>Prefer named volumes for databases</strong> - Managed by Docker, portable across hosts, easier to backup and migrate</p>
+</div>
+</div>
+<div class="point-item">
+<span class="point-icon"><i class="fas fa-layer-group"></i></span>
+<div class="point-text">
+<p><strong>Keep app state out of container layers</strong> - Container filesystem is ephemeral; use volumes or external services for persistence</p>
+</div>
+</div>
+<div class="point-item">
+<span class="point-icon"><i class="fas fa-save"></i></span>
+<div class="point-text">
+<p><strong>Back up volumes regularly</strong> - Use docker volume backup strategies, export to tar archives, or use backup tools</p>
+</div>
+</div>
+<div class="point-item">
+<span class="point-icon"><i class="fas fa-file-alt"></i></span>
+<div class="point-text">
+<p><strong>Use .dockerignore to avoid bloated images</strong> - Exclude node_modules, .git, logs, and build artifacts from context</p>
+</div>
+</div>
+<div class="point-item">
+<span class="point-icon"><i class="fas fa-book-open"></i></span>
+<div class="point-text">
+<p><strong>Document mount points and ownership</strong> - Clearly specify volume paths, permissions, and expected directory structure</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="right-column">
+<div class="decision-section">
+<div class="decision-header">
+<span class="decision-icon"><i class="fas fa-code-branch"></i></span>
+<div class="decision-title">
+<p>Volumes vs Bind Mounts</p>
+</div>
+</div>
+<div class="decision-options">
+<div class="option-card">
+<div class="option-header">
+<span class="option-icon"><i class="fas fa-hdd"></i></span>
+<div class="option-name">
+<p>Named Volumes</p>
+</div>
+</div>
+<div class="option-desc">
+<p>Docker-managed storage, decoupled from host paths</p>
+</div>
+<div class="use-when">
+<p><span class="use-label">Use for:</span> Production databases, persistent app data, cross-platform deployments, easier backups</p>
+</div>
+</div>
+<div class="option-card">
+<div class="option-header">
+<span class="option-icon"><i class="fas fa-folder-open"></i></span>
+<div class="option-name">
+<p>Bind Mounts</p>
+</div>
+</div>
+<div class="option-desc">
+<p>Maps host directory/file directly into container</p>
+</div>
+<div class="use-when">
+<p><span class="use-label">Use for:</span> Development (live code reload), config files, sharing logs with host, CI/CD artifacts</p>
+</div>
+</div>
+</div>
+</div>
+<div class="tips-section">
+<div class="tips-header">
+<span class="tips-icon"><i class="fas fa-lightbulb"></i></span>
+<div class="tips-title">
+<p>Quick Tips</p>
+</div>
+</div>
+<div class="tips-grid">
+<div class="tip-card">
+<span class="tip-icon"><i class="fas fa-exclamation-triangle"></i></span>
+<div class="tip-text">
+<p>Match container UID/GID to host user to avoid permission issues with bind mounts</p>
+</div>
+</div>
+<div class="tip-card">
+<span class="tip-icon"><i class="fas fa-trash-alt"></i></span>
+<div class="tip-text">
+<p>Clean up unused volumes periodically with <strong>docker volume prune</strong></p>
+</div>
+</div>
+<div class="tip-card">
+<span class="tip-icon"><i class="fas fa-lock"></i></span>
+<div class="tip-text">
+<p>Use read-only volumes (:ro) when containers only need read access</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
